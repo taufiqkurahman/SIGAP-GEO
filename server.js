@@ -11,6 +11,9 @@ app.use(express.static(__dirname));
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "style.css"));
+});
 app.get("/api/cek-ip-server", async (req, res) => {
   try {
     const response = await fetch("https://api.ipify.org?format=json");
