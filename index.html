@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIGAP GEO | Dashboard Kebencanaan</title>
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/public/style.css">
 
     <!-- Leaflet: pustaka peta open-source -->
     <link rel="stylesheet"
@@ -624,7 +624,7 @@ async function tampilkanDataGempa() {
   const detail = document.getElementById("detail-gempa");
 
   try {
-    const response = await fetch("/api/gempa-terkini");
+const response = await fetch("/api/gempa-terkini");
 
     if (!response.ok) {
       throw new Error("Gagal mengambil data gempa");
@@ -776,10 +776,11 @@ async function tampilkanMagmaLive() {
             if (!r.ok) throw new Error("Gagal mengambil data gunung");
             return r.json();
         }),
-        fetch("/api/gempa-terkini").then(r => {
-            if (!r.ok) throw new Error("Gagal mengambil data gempa");
-            return r.json();
-        }),
+        fetch("/api/gempa-bmkg").then(r => {
+    if (!r.ok) throw new Error("Gagal mengambil data gempa");
+    return r.json();
+}),
+          
         fetch("/api/gerakan-tanah").then(r => {
             if (!r.ok) throw new Error("Gagal mengambil data gerakan tanah");
             return r.json();
@@ -799,16 +800,19 @@ async function tampilkanMagmaLive() {
     }
 
     if (hasil[1].status === "fulfilled") {
-        const gempa = hasil[1].value.data;
+    const daftarGempa = hasil[1].value.data;
+    const gempa = Array.isArray(daftarGempa)
+        ? daftarGempa[0]
+        : daftarGempa;
 
-        gempaEl.textContent = gempa
-    ? "Magnitudo " + (gempa.magnitude ?? gempa.magnitudo ?? "-") +
-      " | " + gempa.lokasi +
-      " | Kedalaman " + gempa.kedalaman + " km."
-    : "Data gempa belum tersedia.";
-    } else {
-        gempaEl.textContent = "Data gempa belum tersedia.";
-    }
+    gempaEl.textContent = gempa
+        ? "Magnitudo " + gempa.magnitudo +
+          " | " + gempa.wilayah +
+          " | Kedalaman " + gempa.kedalaman + " km."
+        : "Data gempa BMKG belum tersedia.";
+} else {
+    gempaEl.textContent = "Data gempa BMKG belum tersedia.";
+}
 
     if (hasil[2].status === "fulfilled") {
         const laporan = hasil[2].value.data?.laporan;
