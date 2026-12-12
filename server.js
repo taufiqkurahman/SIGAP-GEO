@@ -6,6 +6,8 @@ const path = require("path");
 const { Redis } = require("@upstash/redis");
 
 const redis = Redis.fromEnv();
+console.log("Redis tersedia:", Boolean(process.env.KV_REST_API_URL));
+console.log("Redis token tersedia:", Boolean(process.env.KV_REST_API_TOKEN));
 const app = express();
 const PORT = 3000;
 
