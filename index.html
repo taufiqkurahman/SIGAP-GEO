@@ -40,6 +40,7 @@
             <a href="#aksi" class="nav-link">✚ Geo Action</a>
             <a href="#alert" class="nav-link">⚑ Geo Alert</a>
             <a href="#laporan" class="nav-link">▤ Geo Report</a>
+            <a href="#game" class="nav-link">🎮 Geo Game</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -250,6 +251,49 @@ Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
                 </div>
             </article>
         </section>
+
+<!-- GEO GAME -->
+<section class="section" id="game">
+    <div class="section-header">
+        <h2>🎮 Geo Game</h2>
+        <p>Belajar kesiapsiagaan bencana melalui permainan interaktif.</p>
+    </div>
+
+   
+<div class="information-panel game-panel">
+  <div>
+    <h3>🧠 Kuis Siaga Bencana</h3>
+
+    <div id="game-start">
+      <p>Uji pengetahuan kesiapsiagaan bencana melalui 10 pertanyaan.</p>
+      <label for="game-player">Nama pemain</label>
+      <input id="game-player" type="text" placeholder="Masukkan nama kamu" maxlength="25">
+      <button type="button" onclick="mulaiGame()">Mulai Permainan</button>
+    </div>
+
+    <div id="game-play" style="display:none;">
+      <p id="game-progress">Pertanyaan 1 dari 10</p>
+      <p>⏱️ Waktu tersisa: <span id="game-timer">01:00</span></p>
+      <h3 id="game-question"></h3>
+      <div id="game-options"></div>
+      <p id="game-feedback">Pilih jawaban yang paling tepat.</p>
+      <p id="game-score">Skor: 0</p>
+      <button id="game-next" type="button" onclick="lanjutGame()" style="display:none;">
+        Pertanyaan Berikutnya
+      </button>
+    </div>
+
+    <div id="game-result" style="display:none;">
+      <h3>🏆 Hasil Permainan</h3>
+      <p id="game-final-score"></p>
+      <p id="game-final-time"></p>
+      <button type="button" onclick="mulaiGame()">Main Lagi</button>
+    </div>
+  </div>
+</div>
+
+</section>
+<!-- AKHIR GEO GAME -->
 
         <footer>
             <p>
@@ -934,6 +978,187 @@ const dataGempaTerbaru = daftarGempa[0] || null;
 tampilkanGeoAlert();
 
 tampilkanMagmaLive();
+
+
+const daftarPertanyaanGame = [
+  {
+    tanya: "Apa tindakan pertama saat terjadi gempa bumi?",
+    opsi: ["Berlindung di bawah meja yang kokoh", "Menggunakan lift", "Berdiri dekat jendela", "Berlari tanpa arah"],
+    benar: 0
+  },
+  {
+    tanya: "Apa yang harus dilakukan saat tsunami berpotensi terjadi?",
+    opsi: ["Pergi ke pantai", "Segera menuju tempat tinggi", "Menunggu di tepi laut", "Mendekati sungai"],
+    benar: 1
+  },
+  {
+    tanya: "Apa isi penting tas siaga bencana?",
+    opsi: ["Perhiasan", "Barang elektronik besar", "Air minum dan obat-obatan", "Mainan"],
+    benar: 2
+  },
+  {
+    tanya: "Apa yang harus dilakukan saat hujan abu vulkanik?",
+    opsi: ["Keluar rumah", "Memakai masker dan kacamata", "Membuka semua jendela", "Mendekati kawah"],
+    benar: 1
+  },
+  {
+    tanya: "Apa tanda awal potensi longsor?",
+    opsi: ["Tanah retak dan pohon miring", "Langit cerah", "Angin sepoi-sepoi", "Suhu udara stabil"],
+    benar: 0
+  },
+  {
+    tanya: "Saat banjir mulai memasuki rumah, apa tindakan tepat?",
+    opsi: ["Menyentuh kabel listrik", "Menyelamatkan barang dahulu", "Mematikan listrik jika aman dan mengungsi", "Bermain air"],
+    benar: 2
+  },
+  {
+    tanya: "Apa yang dilakukan jika berada di pantai dan air laut tiba-tiba surut tidak biasa?",
+    opsi: ["Mengambil ikan", "Segera menjauh dan menuju tempat tinggi", "Menunggu ombak", "Mendekati pantai"],
+    benar: 1
+  },
+  {
+    tanya: "Mengapa jalur evakuasi perlu diketahui?",
+    opsi: ["Agar cepat menemukan jalan aman", "Agar bisa berfoto", "Untuk menghindari petugas", "Tidak ada gunanya"],
+    benar: 0
+  },
+  {
+    tanya: "Apa tindakan aman saat terjadi gempa ketika berada di luar ruangan?",
+    opsi: ["Berlindung dekat gedung", "Menjauhi bangunan dan tiang listrik", "Berdiri di bawah papan reklame", "Masuk lift"],
+    benar: 1
+  },
+  {
+    tanya: "Setelah bencana, apa yang sebaiknya dilakukan?",
+    opsi: ["Langsung kembali tanpa pemeriksaan", "Mengabaikan informasi petugas", "Memeriksa kondisi dan mengikuti informasi resmi", "Menyebarkan kabar yang belum pasti"],
+    benar: 2
+  }
+];
+
+let nomorGame = 0;
+let skorGame = 0;
+let namaPemainGame = "";
+let waktuMulaiGame = 0;
+let sisaWaktuGame = 60;
+let timerGame = null;
+let sudahMenjawabGame = false;
+
+function mulaiGame() {
+  namaPemainGame = document.getElementById("game-player").value.trim();
+
+  if (!namaPemainGame) {
+    alert("Masukkan nama pemain terlebih dahulu!");
+    return;
+  }
+
+  nomorGame = 0;
+  skorGame = 0;
+  waktuMulaiGame = Date.now();
+
+  document.getElementById("game-start").style.display = "none";
+  document.getElementById("game-result").style.display = "none";
+  document.getElementById("game-play").style.display = "block";
+
+  tampilkanPertanyaanGame();
+}
+
+function tampilkanPertanyaanGame() {
+  clearInterval(timerGame);
+
+  if (nomorGame >= daftarPertanyaanGame.length) {
+    selesaiGame();
+    return;
+  }
+
+  sudahMenjawabGame = false;
+  sisaWaktuGame = 60;
+
+  const soal = daftarPertanyaanGame[nomorGame];
+
+  document.getElementById("game-progress").textContent =
+    `Pertanyaan ${nomorGame + 1} dari 10`;
+
+  document.getElementById("game-question").textContent = soal.tanya;
+  document.getElementById("game-feedback").textContent = "Pilih jawaban yang paling tepat.";
+  document.getElementById("game-score").textContent = "Skor: " + skorGame;
+  document.getElementById("game-next").style.display = "none";
+
+  const pilihan = document.getElementById("game-options");
+  pilihan.innerHTML = "";
+
+  soal.opsi.forEach((jawaban, index) => {
+    const tombol = document.createElement("button");
+    tombol.type = "button";
+    tombol.textContent = jawaban;
+    tombol.onclick = () => jawabGame(index);
+    pilihan.appendChild(tombol);
+  });
+
+  perbaruiTimerGame();
+
+  timerGame = setInterval(() => {
+    sisaWaktuGame--;
+    perbaruiTimerGame();
+
+    if (sisaWaktuGame <= 0) {
+      clearInterval(timerGame);
+      sudahMenjawabGame = true;
+      document.getElementById("game-feedback").textContent = "Waktu habis!";
+      document.getElementById("game-next").style.display = "block";
+      document.querySelectorAll("#game-options button").forEach(b => b.disabled = true);
+    }
+  }, 1000);
+}
+
+function perbaruiTimerGame() {
+  const menit = String(Math.floor(sisaWaktuGame / 60)).padStart(2, "0");
+  const detik = String(sisaWaktuGame % 60).padStart(2, "0");
+
+  document.getElementById("game-timer").textContent = menit + ":" + detik;
+}
+
+function jawabGame(index) {
+  if (sudahMenjawabGame) return;
+
+  sudahMenjawabGame = true;
+  clearInterval(timerGame);
+
+  const benar = daftarPertanyaanGame[nomorGame].benar;
+
+  if (index === benar) {
+    skorGame += 10;
+    document.getElementById("game-feedback").textContent = "Benar! +10 poin 🎉";
+  } else {
+    document.getElementById("game-feedback").textContent =
+      "Belum tepat. Jawaban benar: " +
+      daftarPertanyaanGame[nomorGame].opsi[benar];
+  }
+
+  document.getElementById("game-score").textContent = "Skor: " + skorGame;
+  document.querySelectorAll("#game-options button").forEach(b => b.disabled = true);
+  document.getElementById("game-next").style.display = "block";
+}
+
+function lanjutGame() {
+  nomorGame++;
+  tampilkanPertanyaanGame();
+}
+
+function selesaiGame() {
+  clearInterval(timerGame);
+
+  const totalWaktu = Math.floor((Date.now() - waktuMulaiGame) / 1000);
+  const menit = Math.floor(totalWaktu / 60);
+  const detik = totalWaktu % 60;
+
+  document.getElementById("game-play").style.display = "none";
+  document.getElementById("game-result").style.display = "block";
+
+  document.getElementById("game-final-score").textContent =
+    namaPemainGame + " mendapatkan " + skorGame + " poin.";
+
+  document.getElementById("game-final-time").textContent =
+    "Waktu pengerjaan: " + menit + " menit " + detik + " detik.";
+}
+
 
 </script>
 </body>
