@@ -3,7 +3,9 @@ require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
+const { Redis } = require("@upstash/redis");
 
+const redis = Redis.fromEnv();
 const app = express();
 const PORT = 3000;
 
@@ -24,15 +26,22 @@ app.get("/api/cek-ip-server", async (req, res) => {
   }
 });
 
-// Menyimpan token agar tidak login berulang kali
-let magmaToken = null;
+
+// Menyimpan token MAGMA secara permanen di Redis
+const MAGMA_TOKEN_KEY = "sigapgeo:magma:token";
+const MAGMA_LOGIN_LOCK_KEY = "sigapgeo:magma:login-lock";
+
 let magmaTokenRequest = null;
 
 async function getMagmaToken() {
-  if (magmaToken) {
-    return magmaToken;
+  // 1. Periksa token yang tersimpan di Redis
+  const tokenTersimpan = await redis.get(MAGMA_TOKEN_KEY);
+
+  if (tokenTersimpan) {
+    return tokenTersimpan;
   }
 
+  // 2. Cegah beberapa permintaan login bersamaan
   if (magmaTokenRequest) {
     return magmaTokenRequest;
   }
@@ -42,9 +51,29 @@ async function getMagmaToken() {
     const secretKey = process.env.SECRET_KEY;
 
     if (!appId || !secretKey) {
-      throw new Error("APP_ID atau SECRET_KEY belum diatur di .env");
+      throw new Error("APP_ID atau SECRET_KEY belum diatur");
     }
 
+    // 3. Ambil izin login hanya sekali dalam satu jam
+    const izinLogin = await redis.set(
+      MAGMA_LOGIN_LOCK_KEY,
+      "1",
+      { nx: true, ex: 3600 }
+    );
+
+    if (izinLogin !== "OK") {
+      const tokenBaru = await redis.get(MAGMA_TOKEN_KEY);
+
+      if (tokenBaru) {
+        return tokenBaru;
+      }
+
+      throw new Error(
+        "Login MAGMA dibatasi satu kali per jam. Gunakan token tersimpan atau tunggu batas waktu."
+      );
+    }
+
+    // 4. Login ke MAGMA
     const loginUrl = new URL(
       "https://vsi.esdm.go.id/data/api/login/stakeholder"
     );
@@ -63,11 +92,13 @@ async function getMagmaToken() {
     const result = await response.json();
 
     if (!result.token) {
-      throw new Error("Token MAGMA tidak ditemukan dalam respons");
+      throw new Error("Token MAGMA tidak ditemukan");
     }
 
-    magmaToken = result.token;
-    return magmaToken;
+    // 5. Simpan token di Redis tanpa TTL
+    await redis.set(MAGMA_TOKEN_KEY, result.token);
+
+    return result.token;
   })();
 
   try {
@@ -76,6 +107,7 @@ async function getMagmaToken() {
     magmaTokenRequest = null;
   }
 }
+
 
 // API daftar gunung api
 app.get("/api/gunung-api", async (req, res) => {
