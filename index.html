@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGAP GEO | Dashboard Kebencanaan</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Leaflet: pustaka peta open-source -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        
+<div class="brand">
+    <div class="brand-icon">🌋</div>
+    <div class="brand-text">
+        <h2>SIGAP GEO</h2>
+        <small>Sistem Informasi dan Gerakan</small>
+        <small>Antisipasi Bencana Geologi</small>
+    </div>
+</div>
+
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#magma" class="nav-link">◉ MAGMA Live</a>
+            <a href="#peta" class="nav-link">⌖ Geo Map</a>
+            <a href="#aksi" class="nav-link">✚ Geo Action</a>
+            <a href="#alert" class="nav-link">⚑ Geo Alert</a>
+            <a href="#laporan" class="nav-link">▤ Geo Report</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator"></div>
+            <span>Portal Informasi SIGAP GEO</span>
+        </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PUSAT INFORMASI KEBENCANAAN</p>
+                <h1>Dashboard Kebencanaan</h1>
+                <p class="subtitle">
+                    Kenali Ancaman, Pahami Risiko, Siap Bertindak.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-badge">● SISTEM AKTIF</span>
+                <div class="profile">SG</div>
+            </div>
+        </header>
+
+        <!-- INFORMASI UTAMA -->
+        <section class="welcome-card">
+            <div>
+                <p class="welcome-tag">SELAMAT DATANG DI SIGAP GEO</p>
+                <h2>Kenali Risiko, Tingkatkan Kesiapsiagaan.</h2>
+                <p>
+                    Akses informasi kebencanaan geologi dan panduan
+                    kesiapsiagaan dalam satu platform.
+                </p>
+            </div>
+            <div class="welcome-icon">🌏</div>
+        </section>
+
+        <!-- KARTU INFORMASI -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Ringkasan Informasi</h2>
+                    <p>Status integrasi data kebencanaan</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+    <div class="stat-top">
+        <span>Aktivitas Gunung Api</span>
+        <span class="stat-icon orange">🌋</span>
+    </div>
+    <h3 id="status-gunung">Mengambil data...</h3>
+    <p id="detail-gunung">Menghubungkan ke MAGMA Indonesia</p>
+</article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Informasi Gempa</span>
+                        <span class="stat-icon blue">〰</span>
+                    </div>
+                    <h3 id="magnitudo-gempa">Memuat data gempa...</h3>
+<p id="detail-gempa">Menghubungkan ke MAGMA Indonesia</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Gerakan Tanah</span>
+                        <span class="stat-icon green">⛰</span>
+                    </div>
+                    <h3 id="judul-gerakan-tanah">Memuat data MAGMA...</h3>
+<p id="detail-gerakan-tanah">Mengambil laporan gerakan tanah terkini</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Pembaruan Data</span>
+                        <span class="stat-icon purple">◷</span>
+                    </div>
+                    <h3>Belum tersedia</h3>
+                    <p>Menunggu koneksi sumber data</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PETA -->
+        <section class="section" id="peta">
+            <div class="section-heading">
+                <div>
+                    <h2>Peta Geospasial Indonesia</h2>
+                    <p>Peta dasar interaktif untuk informasi kebencanaan</p>
+                </div>
+                <span class="map-label">OPENSTREETMAP</span>
+            </div>
+
+            <div id="map"></div>
+            <p class="map-caption">
+                Peta dasar © OpenStreetMap contributors.
+               Sumber data: MAGMA Indonesia (PVMBG) dan BMKG.
+Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
+            </p>
+        </section>
+
+ <!-- MAGMA LIVE -->
+<section class="section" id="magma">
+    <div class="section-heading">
+        <div>
+            <h2>MAGMA Live</h2>
+            <p>Informasi kebencanaan dari MAGMA Indonesia</p>
+        </div>
+        <span class="waiting-badge" id="magma-live-status">
+            Memuat data...
+        </span>
+    </div>
+
+    <div class="information-panel">
+        <div class="panel-icon">🌋</div>
+        <div>
+            <h3>Informasi Aktivitas Gunung Api</h3>
+            <p id="magma-live-gunung">
+                Mengambil data gunung api dari MAGMA...
+            </p>
+        </div>
+    </div>
+
+    <div class="information-panel">
+        <div class="panel-icon">🌏</div>
+        <div>
+            <h3>Informasi Gempa Bumi</h3>
+            <p id="magma-live-gempa">
+                Mengambil data gempa bumi dari MAGMA...
+            </p>
+        </div>
+    </div>
+
+    <div class="information-panel">
+        <div class="panel-icon">⛰️</div>
+        <div>
+            <h3>Informasi Gerakan Tanah</h3>
+            <p id="magma-live-gerakan">
+                Mengambil laporan gerakan tanah dari MAGMA...
+            </p>
+        </div>
+    </div>
+</section>
+
+        <!-- PANDUAN -->
+        <section class="section" id="aksi">
+            <div class="section-heading">
+                <div>
+                    <h2>Geo Action</h2>
+                    <p>Kenali tindakan kesiapsiagaan bencana</p>
+                </div>
+            </div>
+
+            <div class="action-grid">
+                <article class="action-card">
+                    <span>🛡️</span>
+                    <h3>Sebelum Bencana</h3>
+                    <p>Kenali risiko, siapkan tas siaga, dan ketahui jalur evakuasi.</p>
+                </article>
+
+                <article class="action-card">
+                    <span>🚨</span>
+                    <h3>Saat Bencana</h3>
+                    <p>Utamakan keselamatan dan ikuti arahan petugas berwenang.</p>
+                </article>
+
+                <article class="action-card">
+                    <span>🤝</span>
+                    <h3>Setelah Bencana</h3>
+                    <p>Periksa kondisi sekitar dan ikuti informasi resmi sebelum kembali.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ALERT DAN LAPORAN -->
+        <section class="section bottom-grid">
+            <article class="information-panel" id="alert">
+                <div class="panel-icon">⚑</div>
+                <div>
+                    <h3>Geo Alert</h3>
+                    <p>
+                        Informasi pembaruan akan tersedia setelah
+                        sumber data terhubung.
+                    </p>
+                </div>
+            </article>
+
+            <article class="information-panel" id="laporan">
+                <div class="panel-icon">📝</div>
+                <div>
+                    <h3>Geo Report</h3>
+                    <p>
+                        Fitur laporan masyarakat akan dikembangkan
+                        pada tahap berikutnya.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <footer>
+            <p>
+                SIGAP GEO © 2026 |
+                Sumber informasi yang direncanakan: MAGMA Indonesia, PVMBG.
+            </p>
+            <p>
+                Aplikasi ini bukan kanal peringatan resmi PVMBG.
+            </p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+    // Membuat peta Indonesia
+    const map = L.map("map").setView([-8.2, 115.1], 8);
+
+    // Peta dasar OpenStreetMap
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+    }).addTo(map);
+    // Layer WMS MAGMA Indonesia
+const layerTsunami = L.tileLayer.wms(
+  "https://vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms",
+  {
+    layers: "pmbgi:krb_tsunami_indonesia",
+    format: "image/png",
+    transparent: true,
+    version: "1.1.1",
+    attribution: "MAGMA Indonesia - PVMBG"
+  }
+).addTo(map);
+// Layer KRB Gunungapi MAGMA
+const layerKRBGunungapi = L.tileLayer.wms(
+  "https://vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms",
+  {
+    layers: "pmbgi:KRB_GA_2023_KSP",
+    format: "image/png",
+    transparent: true,
+    version: "1.1.1",
+    attribution: "MAGMA Indonesia - PVMBG"
+  }
+);
+// Layer KRB Gempa Bumi MAGMA
+const layerGempa = L.tileLayer.wms(
+  "https://vsi.esdm.go.id/data/api/public/geohazard/map-layer/wms",
+  {
+    layers: "pmbgi:krb_gempa_bumi_indonesia",
+    format: "image/png",
+    transparent: true,
+    version: "1.1.1",
+    attribution: "MAGMA Indonesia - PVMBG"
+  }
+);
+// Kontrol pilihan layer geospasial
+const overlayLayers = {
+  "🌊 KRB Tsunami": layerTsunami,
+  "🌋 KRB Gunungapi": layerKRBGunungapi,
+  "🌏 KRB Gempa Bumi": layerGempa
+};
+
+L.control.layers(
+  null,
+  overlayLayers,
+  {
+    collapsed: false,
+    position: "topright"
+  }
+).addTo(map);
+
+// LEGENDA DINAMIS SIGAP GEO
+const legendInfo = L.control({
+  position: "bottomleft"
+});
+
+legendInfo.onAdd = function () {
+  const div = L.DomUtil.create("div", "sigap-legend");
+
+  div.style.background = "white";
+ div.style.padding = "7px 9px";
+div.style.minWidth = "145px";
+div.style.maxWidth = "200px";
+div.style.fontSize = "10px";
+
+  div.innerHTML = `
+    <strong style="font-size:12px;">
+      Keterangan Layer Aktif
+    </strong>
+
+    <div id="legend-layer-list" style="margin-top:10px;">
+      Memuat layer...
+    </div>
+
+<div style="margin-top:10px;display:grid;gap:8px;">
+  <strong style="font-size:13px;">Legenda Titik Kejadian</strong>
+
+  <div style="display:flex;align-items:center;gap:9px;">
+    <span style="font-size:20px;">🌋</span>
+    <span>Gunung Api — MAGMA</span>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:9px;">
+    <span style="width:20px;height:20px;border:3px solid #1684df;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e53935;font-size:12px;">〰</span>
+    <span>Gempa Bumi — BMKG</span>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:9px;">
+    <span style="width:12px;height:12px;background:#ef4444;border:2px solid #dc2626;border-radius:50%;display:inline-block;margin:4px;"></span>
+    <span>Gempa Bumi — MAGMA</span>
+  </div>
+</div>
+
+    <hr style="border:0;border-top:1px solid #ddd;margin:9px 0;">
+
+    <small style="color:#64748b;">
+      Sumber: MAGMA Indonesia - PVMBG.
+      Warna mengikuti simbologi asli WMS.
+    </small>
+  `;
+
+  L.DomEvent.disableClickPropagation(div);
+
+  return div;
+};
+
+legendInfo.addTo(map);
+
+// Memperbarui keterangan saat layer berubah
+function updateLegend() {
+  const target = document.getElementById("legend-layer-list");
+
+  if (!target) return;
+
+  const activeLayers = Object.entries(overlayLayers)
+    .filter(([nama, layer]) => map.hasLayer(layer))
+    .map(([nama]) => nama);
+
+  if (activeLayers.length === 0) {
+    target.innerHTML = "Tidak ada layer tematik aktif.";
+    return;
+  }
+
+  target.innerHTML = activeLayers
+    .map(nama => `<div style="margin-bottom:6px;">✓ ${nama}</div>`)
+    .join("");
+}
+
+map.on("overlayadd", updateLegend);
+map.on("overlayremove", updateLegend);
+
+updateLegend();
+
+    // Tempat menyimpan titik lokasi gunung api
+const markerGunung = L.layerGroup().addTo(map);
+const markerGempa = L.layerGroup().addTo(map);
+const markerGempaBMKG = L.markerClusterGroup();
+markerGempaBMKG.addTo(map);
+</script>
+<script>
+
+const ikonGempaBMKG = L.divIcon({
+  className: "ikon-gempa-bmkg",
+  html: `
+    <svg width="24" height="24" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25"
+        fill="white" stroke="#1684df" stroke-width="4"/>
+      <path d="M10 34 H20 L25 23 L31 43 L37 27 L42 34 H54"
+        fill="none" stroke="#e53935" stroke-width="3.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M25 51 L32 56 L39 51"
+        fill="none" stroke="#1684df" stroke-width="2.5"/>
+    </svg>
+  `,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+  popupAnchor: [0, -12]
+});
+
+// Mengambil data gunung api dari server SIGAP GEO
+async function tampilkanDataGunung() {
+    const status = document.getElementById("status-gunung");
+    const detail = document.getElementById("detail-gunung");
+
+    try {
+        const response = await fetch("/api/gunung-api");
+
+        if (!response.ok) {
+            throw new Error("Gagal mengambil data API");
+        }
+
+        const hasil = await response.json();
+        const daftarGunung = hasil.data;
+
+if (!Array.isArray(daftarGunung) || daftarGunung.length === 0) {
+    throw new Error("Data gunung api kosong");
+}
+
+// Hapus titik lama sebelum menampilkan data terbaru
+markerGunung.clearLayers();
+
+// Tampilkan titik lokasi gunung api
+daftarGunung.forEach((gunung) => {
+    const lat = Number(gunung.ga_lat_gapi);
+    const lon = Number(gunung.ga_lon_gapi);
+
+    if (
+        Number.isFinite(lat) &&
+        Number.isFinite(lon) &&
+        lat >= -11 && lat <= 6 &&
+        lon >= 94 && lon <= 142
+    ) {
+  
+
+const statusGunung = String(gunung.ga_status ?? "1")
+    .toLowerCase()
+    .trim();
+
+let level = 1;
+
+if (/awas|level iv|\biv\b|\b4\b/.test(statusGunung)) {
+    level = 4;
+} else if (/siaga|level iii|\biii\b|\b3\b/.test(statusGunung)) {
+    level = 3;
+} else if (/waspada|level ii|\bii\b|\b2\b/.test(statusGunung)) {
+    level = 2;
+}
+
+
+
+
+const ikonGunung = L.divIcon({
+    className: "ikon-gunung-wrapper",
+    html: `
+      <div class="volcano-art level-${level}">
+        <svg viewBox="0 0 100 100"
+             width="40" height="40"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <!-- Bayangan dasar gunung -->
+          <ellipse cx="50" cy="88" rx="43" ry="6"
+                   fill="#292524" opacity=".35"/>
+
+          <!-- Badan gunung -->
+          <path d="M5 85 Q18 76 29 53 Q40 29 48 26
+                   Q52 24 57 29 Q67 44 76 64
+                   Q86 80 96 85 Q50 94 5 85Z"
+                fill="${level === 1 ? '#315d20' : level === 2 ? '#57534e' : level === 3 ? '#c2410c' : '#292524'}"
+                stroke="#292524" stroke-width="2.5"/>
+
+          <!-- Lereng kiri -->
+          <path d="M48 30 Q34 52 20 82 L47 87
+                   Q44 57 52 34Z"
+                fill="${level === 1 ? '#65a30d' : level === 2 ? '#78716c' : level === 3 ? '#fb923c' : '#7f1d1d'}"/>
+
+          <!-- Lereng kanan -->
+          <path d="M56 32 Q69 57 82 82 L53 88
+                   Q57 58 49 34Z"
+                fill="${level === 1 ? '#365314' : level === 2 ? '#292524' : level === 3 ? '#ea580c' : '#450a0a'}"/>
+
+          <!-- Retakan kuning Level II -->
+          ${level === 2 ? `
+            <path d="M39 48 L34 61 L38 66 L30 79"
+                  fill="none" stroke="#eab308" stroke-width="3"/>
+            <path d="M61 48 L67 62 L63 69 L72 80"
+                  fill="none" stroke="#eab308" stroke-width="3"/>
+          ` : ""}
+
+          <!-- Kawah -->
+          <path d="M35 28 Q50 17 65 28 Q61 36 50 36 Q39 36 35 28Z"
+                fill="#292524"/>
+          <ellipse cx="50" cy="28" rx="12" ry="3.5"
+                   fill="${level >= 3 ? '#fb923c' : '#57534e'}"/>
+
+          <!-- Asap Level I dan II -->
+          ${level <= 2 ? `
+            <g class="volcano-smoke">
+              <circle cx="43" cy="17" r="7" fill="#d6d3d1"/>
+              <circle cx="53" cy="12" r="9" fill="#a8a29e"/>
+              <circle cx="63" cy="19" r="7" fill="#d6d3d1"/>
+            </g>
+          ` : ""}
+
+          <!-- Awan letusan Level III -->
+          ${level === 3 ? `
+            <g class="volcano-smoke">
+              <circle cx="35" cy="18" r="10" fill="#f97316"/>
+              <circle cx="46" cy="10" r="12" fill="#fb923c"/>
+              <circle cx="59" cy="12" r="13" fill="#ea580c"/>
+              <circle cx="70" cy="20" r="10" fill="#f97316"/>
+              <path d="M46 28 L50 19 L54 28Z" fill="#facc15"/>
+            </g>
+          ` : ""}
+
+          <!-- Letusan dan lava Level IV -->
+          ${level === 4 ? `
+            <g class="lava-eruption">
+              <path d="M43 25 Q32 10 43 1 Q47 11 51 3
+                       Q66 15 56 27Z"
+                    fill="#f97316"/>
+              <path d="M47 25 Q45 14 50 9 Q54 18 53 26Z"
+                    fill="#fef08a"/>
+            </g>
+
+            <path class="lava-stream"
+                  d="M40 37 Q35 55 25 77 L32 82
+                     Q43 57 47 37Z"
+                  fill="#f97316"/>
+
+            <path class="lava-stream lava-right"
+                  d="M59 37 Q65 56 77 77 L68 82
+                     Q57 56 53 37Z"
+                  fill="#facc15"/>
+
+            <circle class="lava-spark spark-one"
+                    cx="32" cy="17" r="3" fill="#facc15"/>
+            <circle class="lava-spark spark-two"
+                    cx="68" cy="12" r="3" fill="#fb923c"/>
+            <circle class="lava-spark spark-three"
+                    cx="53" cy="2" r="2.5" fill="#fef08a"/>
+          ` : ""}
+        </svg>
+      </div>
+    `,
+    iconSize: [40, 40],
+    iconAnchor: [20, 36],
+    popupAnchor: [0, -35]
+});
+
+
+
+
+
+
+
+
+L.marker([lat, lon], { icon: ikonGunung })
+  .addTo(markerGunung)
+  .bindPopup(`
+    <b>GN. ${gunung.ga_nama_gapi}</b><br>
+    Kabupaten: ${gunung.ga_kab_gapi}<br>
+    Provinsi: ${gunung.ga_prov_gapi}<br>
+    Status: ${gunung.ga_status}
+  `);
+  }
+});
+status.textContent = daftarGunung.length + " Gunung Terdata";
+        if (!Array.isArray(daftarGunung) || daftarGunung.length === 0) {
+            throw new Error("Data gunung api kosong");
+        }
+
+        // Menghitung jumlah gunung yang terdata
+        status.textContent = daftarGunung.length + " Gunung Terdata";
+
+        // Mengambil informasi gunung pertama
+        const gunung = daftarGunung[0];
+
+        detail.textContent =
+            gunung.ga_nama_gapi +
+            " | Kode status: " + gunung.ga_status;
+
+    } catch (error) {
+        status.textContent = "Data belum tersedia";
+        detail.textContent = error.message;
+        console.error("Kesalahan data gunung:", error);
+    }
+}
+
+// Jalankan saat halaman dibuka
+tampilkanDataGunung();
+// Mengambil data gempa terbaru dari MAGMA
+async function tampilkanDataGempa() {
+  const magnitudo = document.getElementById("magnitudo-gempa");
+  const detail = document.getElementById("detail-gempa");
+
+  try {
+    const response = await fetch("/api/gempa-terkini");
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil data gempa");
+    }
+
+    const hasil = await response.json();
+    const gempa = hasil.data;
+    console.log("Data koordinat gempa:", gempa.latitude, gempa.longitude);
+// Tampilkan lokasi gempa pada peta
+markerGempa.clearLayers();
+
+const lat = Number(gempa.latitude);
+const lon = Number(gempa.longitude);
+
+if (Number.isFinite(lat) && Number.isFinite(lon)) {
+  L.circleMarker([lat, lon], {
+    radius: 10,
+    color: "#dc2626",
+    fillColor: "#ef4444",
+    fillOpacity: 0.9,
+    weight: 3
+  })
+  .addTo(markerGempa)
+  .bindPopup(`
+    <b>Gempa Bumi MAGMA</b><br>
+    Lokasi: ${gempa.lokasi}<br>
+    Magnitudo: ${gempa.magnitude}<br>
+    Kedalaman: ${gempa.kedalaman} km
+  `);
+}
+    magnitudo.textContent = "Magnitudo " + gempa.magnitude;
+    detail.textContent =
+      gempa.lokasi + " | Kedalaman " + gempa.kedalaman + " km";
+  } catch (error) {
+    magnitudo.textContent = "Data belum tersedia";
+    detail.textContent = error.message;
+    console.error("Kesalahan data gempa:", error);
+  }
+}
+
+tampilkanDataGempa();
+
+
+async function tampilkanDataGempaBMKG() {
+  try {
+    const response = await fetch("/api/gempa-bmkg");
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil data gempa BMKG");
+    }
+
+    const hasil = await response.json();
+
+    markerGempaBMKG.clearLayers();
+
+hasil.data.forEach((gempa) => {
+  const lat = Number(gempa.latitude);
+  const lon = Number(gempa.longitude);
+
+  // Lewati koordinat yang tidak valid
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    lat < -90 || lat > 90 ||
+    lon < -180 || lon > 180
+  ) {
+    return;
+  }
+const magnitudo = Number(gempa.magnitude);
+const kedalaman = Number(
+    String(gempa.depth ?? "").replace(/[^\d.-]/g, "")
+);
+
+if (
+    !Number.isFinite(magnitudo) ||
+    magnitudo <= 0 ||
+    !Number.isFinite(kedalaman) ||
+    kedalaman < 0
+) {
+    return;
+}
+  const marker = L.marker(
+    [lat, lon],
+    { icon: ikonGempaBMKG }
+  );
+
+  marker.bindPopup(`
+    <b>Gempa Bumi BMKG</b><br>
+    Lokasi: ${gempa.wilayah}<br>
+    Magnitudo: ${gempa.magnitude}<br>
+    Kedalaman: ${gempa.kedalaman}<br>
+    Tanggal: ${gempa.tanggal}<br>
+    Jam: ${gempa.jam}<br>
+    Potensi Tsunami: ${gempa.potensi || "Tidak diketahui"}<br>
+    Sumber: BMKG
+  `);
+
+  marker.addTo(markerGempaBMKG);
+});
+
+
+    console.log("Jumlah titik gempa BMKG:", hasil.jumlah);
+
+  } catch (error) {
+    console.error("Kesalahan data gempa BMKG:", error);
+  }
+}
+
+tampilkanDataGempaBMKG();
+
+async function tampilkanDataGerakanTanah() {
+    try {
+        const response = await fetch("/api/gerakan-tanah");
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            throw new Error(hasil.message || "Gagal mengambil data");
+        }
+
+        const laporan = hasil.data.laporan;
+
+        document.getElementById("judul-gerakan-tanah").textContent =
+            laporan.judul || "Laporan Gerakan Tanah";
+
+        document.getElementById("detail-gerakan-tanah").textContent =
+            laporan.local_date + " | " + laporan.pelapor;
+
+    } catch (error) {
+        document.getElementById("judul-gerakan-tanah").textContent =
+            "Data belum tersedia";
+
+        document.getElementById("detail-gerakan-tanah").textContent =
+            error.message;
+    }
+}
+
+tampilkanDataGerakanTanah();
+
+async function tampilkanMagmaLive() {
+    const status = document.getElementById("magma-live-status");
+    const gunungEl = document.getElementById("magma-live-gunung");
+    const gempaEl = document.getElementById("magma-live-gempa");
+    const gerakanEl = document.getElementById("magma-live-gerakan");
+
+    status.textContent = "Memuat data MAGMA...";
+
+    const hasil = await Promise.allSettled([
+        fetch("/api/gunung-api").then(r => {
+            if (!r.ok) throw new Error("Gagal mengambil data gunung");
+            return r.json();
+        }),
+        fetch("/api/gempa-terkini").then(r => {
+            if (!r.ok) throw new Error("Gagal mengambil data gempa");
+            return r.json();
+        }),
+        fetch("/api/gerakan-tanah").then(r => {
+            if (!r.ok) throw new Error("Gagal mengambil data gerakan tanah");
+            return r.json();
+        })
+    ]);
+
+    if (hasil[0].status === "fulfilled") {
+        const data = hasil[0].value.data;
+        const daftar = Array.isArray(data) ? data : data?.data || [];
+
+        gunungEl.textContent = daftar.length
+            ? daftar.length + " gunung api terdata. Contoh: " +
+              daftar[0].ga_nama_gapi + "."
+            : "Data gunung api belum tersedia.";
+    } else {
+        gunungEl.textContent = "Data gunung api belum tersedia.";
+    }
+
+    if (hasil[1].status === "fulfilled") {
+        const gempa = hasil[1].value.data;
+
+        gempaEl.textContent = gempa
+    ? "Magnitudo " + (gempa.magnitude ?? gempa.magnitudo ?? "-") +
+      " | " + gempa.lokasi +
+      " | Kedalaman " + gempa.kedalaman + " km."
+    : "Data gempa belum tersedia.";
+    } else {
+        gempaEl.textContent = "Data gempa belum tersedia.";
+    }
+
+    if (hasil[2].status === "fulfilled") {
+        const laporan = hasil[2].value.data?.laporan;
+
+        gerakanEl.textContent = laporan
+            ? laporan.judul + " | " + laporan.local_date
+            : "Laporan gerakan tanah belum tersedia.";
+    } else {
+        gerakanEl.textContent = "Data gerakan tanah belum tersedia.";
+    }
+
+    const jumlahBerhasil = hasil.filter(
+    h => h.status === "fulfilled"
+).length;
+
+status.textContent = jumlahBerhasil === 3
+    ? "3/3 API terhubung"
+    : jumlahBerhasil + "/3 API terhubung";
+}
+
+tampilkanMagmaLive();
+
+</script>
+</body>
+</html>
