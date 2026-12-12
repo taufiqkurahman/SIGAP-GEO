@@ -963,3 +963,34 @@ footer {
     font-size: 21px;
   }
 }
+
+/* Tombol Geo Game lebih menarik */
+#game-start button,
+#game-next,
+#game-result button {
+  display: inline-block;
+  padding: 16px 30px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #1769aa, #08a6a6);
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(23, 105, 170, 0.25);
+  transition: 0.2s ease;
+}
+
+#game-start button:hover,
+#game-next:hover,
+#game-result button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(23, 105, 170, 0.3);
+}
+
+#game-next {
+  background: linear-gradient(135deg, #159957, #38b66b);
+  font-size: 19px;
+  padding: 17px 34px;
+}
