@@ -8,7 +8,9 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.static(__dirname));
-
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
 app.get("/api/cek-ip-server", async (req, res) => {
   try {
     const response = await fetch("https://api.ipify.org?format=json");
