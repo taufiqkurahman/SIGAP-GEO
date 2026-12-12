@@ -911,7 +911,7 @@ const dataGempaTerbaru = daftarGempa[0] || null;
         const alerts = [
             `Aktivitas gunung api: ${jumlahGunung} gunung tercatat.`,
             dataGempaTerbaru
-                ? `Gempa bumi: Magnitudo ${dataGempaTerbaru.magnitudo ?? "tidak tersedia"} | ${dataGempaTerbaru.wilayah ?? dataGempaTerbaru.lokasi ?? "Lokasi tidak tersedia"}.`
+                ? `Gempa bumi: Magnitudo ${dataGempaTerbaru.magnitude ?? "tidak tersedia"} | ${dataGempaTerbaru.wilayah ?? dataGempaTerbaru.lokasi ?? "Lokasi tidak tersedia"}.`
                 : "Belum ada data gempa.",
             laporanTanah
                 ? `Gerakan tanah: ${laporanTanah.judul} | ${laporanTanah.local_date ?? ""}`
