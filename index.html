@@ -223,14 +223,20 @@ Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
         <!-- ALERT DAN LAPORAN -->
         <section class="section bottom-grid">
             <article class="information-panel" id="alert">
-                <div class="panel-icon">⚑</div>
-                <div>
-                    <h3>Geo Alert</h3>
-                    <p>
-                        Informasi pembaruan akan tersedia setelah
-                        sumber data terhubung.
-                    </p>
-                </div>
+
+<div class="panel-icon">🚩</div>
+<div>
+  <h3>Geo Alert</h3>
+  <p id="geo-alert-status">Memuat informasi kebencanaan...</p>
+  <div id="geo-alert-list">
+    <p>Mengambil informasi dari MAGMA Indonesia...</p>
+  </div>
+  <small>
+    Sumber: MAGMA Indonesia - PVMBG dan BMKG.
+    Bukan kanal peringatan resmi PVMBG.
+  </small>
+</div>
+
             </article>
 
             <article class="information-panel" id="laporan">
@@ -860,6 +866,67 @@ status.textContent = jumlahBerhasil === 3
     ? "3/3 API terhubung"
     : jumlahBerhasil + "/3 API terhubung";
 }
+// GEO ALERT - Mengambil informasi bencana
+async function tampilkanGeoAlert() {
+    const status = document.getElementById("geo-alert-status");
+    const daftar = document.getElementById("geo-alert-list");
+
+    status.textContent = "Memuat informasi bencana...";
+    daftar.innerHTML = "";
+
+    try {
+        const [gunung, gempa, tanah] = await Promise.all([
+            fetch("/api/gunung-api").then(r => {
+                if (!r.ok) throw new Error("Data gunung gagal");
+                return r.json();
+            }),
+            fetch("/api/gempa-bmkg").then(r => {
+                if (!r.ok) throw new Error("Data gempa gagal");
+                return r.json();
+            }),
+            fetch("/api/gerakan-tanah").then(r => {
+                if (!r.ok) throw new Error("Data gerakan tanah gagal");
+                return r.json();
+            })
+        ]);
+
+        const jumlahGunung = Array.isArray(gunung.data)
+            ? gunung.data.length
+            : Array.isArray(gunung.data?.data)
+                ? gunung.data.data.length
+                : 0;
+
+        const dataGempa = gempa.data;
+        const dataGempaTerbaru = Array.isArray(dataGempa)
+            ? dataGempa[0]
+            : dataGempa;
+
+        const laporanTanah = tanah.data?.laporan;
+
+        const alerts = [
+            `Aktivitas gunung api: ${jumlahGunung} gunung tercatat.`,
+            dataGempaTerbaru
+                ? `Gempa bumi: Magnitudo ${dataGempaTerbaru.magnitudo ?? "tidak tersedia"} | ${dataGempaTerbaru.wilayah ?? dataGempaTerbaru.lokasi ?? "Lokasi tidak tersedia"}.`
+                : "Belum ada data gempa.",
+            laporanTanah
+                ? `Gerakan tanah: ${laporanTanah.judul} | ${laporanTanah.local_date ?? ""}`
+                : "Belum ada laporan gerakan tanah."
+        ];
+
+        alerts.forEach(pesan => {
+            const item = document.createElement("p");
+            item.textContent = pesan;
+            daftar.appendChild(item);
+        });
+
+        status.textContent = "Informasi berhasil diperbarui.";
+    } catch (error) {
+        status.textContent = "Sebagian informasi belum dapat dimuat.";
+        console.error("Geo Alert:", error);
+    }
+}
+
+tampilkanGeoAlert();
 
 tampilkanMagmaLive();
 
