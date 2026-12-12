@@ -619,51 +619,72 @@ status.textContent = daftarGunung.length + " Gunung Terdata";
 // Jalankan saat halaman dibuka
 tampilkanDataGunung();
 // Mengambil data gempa terbaru dari MAGMA
+
 async function tampilkanDataGempa() {
   const magnitudo = document.getElementById("magnitudo-gempa");
   const detail = document.getElementById("detail-gempa");
 
   try {
-const response = await fetch("/api/gempa-terkini");
+    const response = await fetch("/api/gempa-bmkg");
 
     if (!response.ok) {
-      throw new Error("Gagal mengambil data gempa");
+      throw new Error("Gagal mengambil data gempa BMKG");
     }
 
     const hasil = await response.json();
-    const gempa = hasil.data;
-    console.log("Data koordinat gempa:", gempa.latitude, gempa.longitude);
-// Tampilkan lokasi gempa pada peta
-markerGempa.clearLayers();
+    const daftarGempa = hasil.data || [];
 
-const lat = Number(gempa.latitude);
-const lon = Number(gempa.longitude);
+    if (!daftarGempa.length) {
+      magnitudo.textContent = "Belum ada data gempa";
+      detail.textContent = "Data BMKG belum tersedia.";
+      return;
+    }
 
-if (Number.isFinite(lat) && Number.isFinite(lon)) {
-  L.circleMarker([lat, lon], {
-    radius: 10,
-    color: "#dc2626",
-    fillColor: "#ef4444",
-    fillOpacity: 0.9,
-    weight: 3
-  })
-  .addTo(markerGempa)
-  .bindPopup(`
-    <b>Gempa Bumi MAGMA</b><br>
-    Lokasi: ${gempa.lokasi}<br>
-    Magnitudo: ${gempa.magnitude}<br>
-    Kedalaman: ${gempa.kedalaman} km
-  `);
-}
-    magnitudo.textContent = "Magnitudo " + gempa.magnitude;
+    const gempa = daftarGempa[0];
+
+    const nilaiMagnitudo = gempa.magnitudo ?? gempa.Magnitude ?? gempa.magnitude;
+    const lokasi = gempa.wilayah || gempa.lokasi || "Lokasi tidak tersedia";
+    const kedalaman = gempa.kedalaman ?? "Tidak diketahui";
+
+    magnitudo.textContent =
+      nilaiMagnitudo !== undefined
+        ? "Magnitudo " + nilaiMagnitudo
+        : "Magnitudo tidak tersedia";
+
     detail.textContent =
-      gempa.lokasi + " | Kedalaman " + gempa.kedalaman + " km";
+      lokasi + " | Kedalaman " + kedalaman + " km";
+
+    console.log("Data gempa BMKG:", gempa);
+
+    markerGempa.clearLayers();
+
+    const lat = Number(gempa.latitude);
+    const lon = Number(gempa.longitude);
+
+    if (Number.isFinite(lat) && Number.isFinite(lon)) {
+      L.circleMarker([lat, lon], {
+        radius: 10,
+        color: "#dc2626",
+        fillColor: "#ef4444",
+        fillOpacity: 0.9,
+        weight: 3
+      })
+      .addTo(markerGempa)
+      .bindPopup(
+        `<b>Gempa Bumi BMKG</b><br>
+        Lokasi: ${lokasi}<br>
+        Magnitudo: ${nilaiMagnitudo ?? "Tidak tersedia"}<br>
+        Kedalaman: ${kedalaman} km`
+      );
+    }
+
   } catch (error) {
+    console.error("Kesalahan data gempa:", error);
     magnitudo.textContent = "Data belum tersedia";
     detail.textContent = error.message;
-    console.error("Kesalahan data gempa:", error);
   }
 }
+
 
 tampilkanDataGempa();
 
@@ -805,11 +826,18 @@ async function tampilkanMagmaLive() {
         ? daftarGempa[0]
         : daftarGempa;
 
-    gempaEl.textContent = gempa
-        ? "Magnitudo " + gempa.magnitudo +
-          " | " + gempa.wilayah +
-          " | Kedalaman " + gempa.kedalaman + " km."
-        : "Data gempa BMKG belum tersedia.";
+const nilaiMagnitudo =
+  gempa?.magnitudo ??
+  gempa?.Magnitude ??
+  gempa?.magnitude ??
+  "Tidak tersedia";
+
+gempaEl.textContent = gempa
+  ? "Magnitudo " + nilaiMagnitudo +
+    " | " + (gempa.wilayah || gempa.lokasi || "Lokasi tidak tersedia") +
+    " | Kedalaman " + (gempa.kedalaman ?? "Tidak diketahui") + " km."
+  : "Data gempa BMKG belum tersedia.";
+
 } else {
     gempaEl.textContent = "Data gempa BMKG belum tersedia.";
 }
