@@ -897,9 +897,14 @@ async function tampilkanGeoAlert() {
                 : 0;
 
         const dataGempa = gempa.data;
-        const dataGempaTerbaru = Array.isArray(dataGempa)
-            ? dataGempa[0]
-            : dataGempa;
+
+const daftarGempa = Array.isArray(dataGempa)
+    ? dataGempa
+    : Array.isArray(dataGempa?.data)
+        ? dataGempa.data
+        : [];
+
+const dataGempaTerbaru = daftarGempa[0] || null;
 
         const laporanTanah = tanah.data?.laporan;
 
