@@ -33,37 +33,35 @@
 
         <p class="menu-label">MENU UTAMA</p>
 
-        <nav>
-            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
-            <a href="#magma" class="nav-link">◉ MAGMA Live</a>
-            <a href="#peta" class="nav-link">⌖ Geo Map</a>
-            <a href="#aksi" class="nav-link">✚ Geo Action</a>
-            <a href="#alert" class="nav-link">⚑ Geo Alert</a>
-            <a href="#laporan" class="nav-link">▤ Geo Report</a>
-            <a href="#game" class="nav-link">🎮 Geo Game</a>
+        <nav aria-label="Menu utama">
+            <a href="#dashboard" class="nav-link active" data-view="dashboard"><span class="nav-icon icon-dashboard">⌂</span><span>Dashboard</span></a>
+            <a href="#magma" class="nav-link" data-view="magma"><span class="nav-icon icon-magma">〰</span><span>Sigap Magma Live</span></a>
+            <a href="#peta" class="nav-link" data-view="peta"><span class="nav-icon icon-map">⌖</span><span>Sigap Map</span></a>
+            <a href="#aksi" class="nav-link" data-view="aksi"><span class="nav-icon icon-action">✚</span><span>Sigap Action</span></a>
+            <a href="#alert" class="nav-link" data-view="alert"><span class="nav-icon icon-alert">♟</span><span>Sigap Alert</span></a>
+            <a href="#laporan" class="nav-link" data-view="laporan"><span class="nav-icon icon-report">▤</span><span>Sigap Report</span></a>
+            <a href="#history" class="nav-link" data-view="history"><span class="nav-icon icon-history">◷</span><span>Sigap History</span></a>
+            <a href="#game" class="nav-link" data-view="game"><span class="nav-icon icon-game">🎮</span><span>Sigap Game</span></a>
+            <a href="#leaderboard" class="nav-link" data-view="leaderboard"><span class="nav-icon icon-rank">🏆</span><span>Peringkat</span></a>
         </nav>
 
-        <div class="sidebar-bottom">
+        <div class="sidebar-bottom" id="sidebar-status">
             <div class="status-indicator"></div>
-            <span>Portal Informasi SIGAP GEO</span>
+            <div class="sidebar-status-copy"><strong>Sistem Aktif</strong><small>Status koneksi layanan SIGAP-GEO</small></div>
+            <button class="status-toggle" type="button" aria-label="Sembunyikan status sistem" aria-expanded="true" title="Sembunyikan status">−</button>
         </div>
     </aside>
 
     <!-- KONTEN UTAMA -->
     <main class="main-content" id="dashboard">
 
-        <header class="topbar">
-            <div>
-                <p class="eyebrow">PUSAT INFORMASI KEBENCANAAN</p>
-                <h1>Dashboard Kebencanaan</h1>
-                <p class="subtitle">
-                    Kenali Ancaman, Pahami Risiko, Siap Bertindak.
-                </p>
-            </div>
-
+        <header class="topbar" aria-label="Panorama SIGAP GEO">
+            <div class="topbar-spacer" aria-hidden="true"></div>
             <div class="topbar-right">
-                <span class="live-badge">● SISTEM AKTIF</span>
-                <div class="profile">SG</div>
+                <span class="source-disclaimer">Informasi dari MAGMA Indonesia, BMKG, dan sumber terkait. SIGAP-GEO bukan situs resmi lembaga tersebut.</span>
+                <span class="live-badge"><i></i> Sistem Aktif</span>
+                <button class="topbar-icon" type="button" aria-label="Notifikasi">🔔</button>
+                <div class="profile" aria-label="Profil">SG</div>
             </div>
         </header>
 
@@ -81,7 +79,7 @@
         </section>
 
         <!-- KARTU INFORMASI -->
-        <section class="section">
+        <section class="section dashboard-stats">
             <div class="section-heading">
                 <div>
                     <h2>Ringkasan Informasi</h2>
@@ -152,7 +150,7 @@ Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
 <section class="section" id="magma">
     <div class="section-heading">
         <div>
-            <h2>MAGMA Live</h2>
+            <h2>Sigap Magma Live</h2>
             <p>Informasi kebencanaan dari MAGMA Indonesia</p>
         </div>
         <span class="waiting-badge" id="magma-live-status">
@@ -191,76 +189,499 @@ Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
     </div>
 </section>
 
-        <!-- PANDUAN -->
-        <section class="section" id="aksi">
-            <div class="section-heading">
-                <div>
-                    <h2>Geo Action</h2>
-                    <p>Kenali tindakan kesiapsiagaan bencana</p>
-                </div>
+        
+
+
+<!-- GEO ACTION CENTER -->
+<section class="section" id="aksi">
+    <div class="section-heading">
+        <div>
+            <h2>🌍 Sigap Action</h2>
+            <p>Pusat edukasi dan mitigasi bencana Indonesia.</p>
+        </div>
+    </div>
+
+    <div class="action-grid">
+
+        <article class="action-card"
+        style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/86/Mount_Merapi_Eruption_%285134086587%29.jpg')">
+            <span>🌋</span>
+            <h3>Erupsi Gunung Api</h3>
+            <p>Kenali bahaya abu vulkanik, awan panas, dan lava.</p>
+            <button class="action-detail-btn" onclick="bukaPanduan('gunung')">
+                Lihat panduan mitigasi →
+            </button>
+        </article>
+
+        <article class="action-card"
+        style="background-image:url('https://cdn.btv.bg/media/images/1200x/Jul2025/2113617570.jpg')">
+            <span>🌊</span>
+            <h3>Tsunami</h3>
+            <p>Pelajari tanda bahaya dan tindakan evakuasi pesisir.</p>
+            <button class="action-detail-btn" onclick="bukaPanduan('tsunami')">
+                Lihat panduan mitigasi →
+            </button>
+        </article>
+
+        <article class="action-card"
+        style="background-image:url('https://img.zeit.de/politik/ausland/2023-02/erdbeben-sicherheit-gebaeude-steuer-bild/square__960x960')">
+            <span>🌎</span>
+            <h3>Gempa Bumi</h3>
+            <p>Ketahui cara melindungi diri ketika guncangan terjadi.</p>
+            <button class="action-detail-btn" onclick="bukaPanduan('gempa')">
+                Lihat panduan mitigasi →
+            </button>
+        </article>
+
+        <article class="action-card"
+        style="background-image:url('https://meduza.io/image/attachments/images/010/459/863/large/z2FFJOb03LPZLmgUKtVOOA.jpg')">
+            <span>🌧️</span>
+            <h3>Banjir</h3>
+            <p>Kenali risiko genangan dan persiapkan evakuasi.</p>
+            <button class="action-detail-btn" onclick="bukaPanduan('banjir')">
+                Lihat panduan mitigasi →
+            </button>
+        </article>
+
+        <article class="action-card"
+        style="background-image:url('https://images.bisnis.com/photos/2024/03/25/201522/longsor_1.jpg')">
+            <span>⛰️</span>
+            <h3>Tanah Longsor</h3>
+            <p>Waspadai retakan tanah dan pergerakan lereng.</p>
+            <button class="action-detail-btn" onclick="bukaPanduan('longsor')">
+                Lihat panduan mitigasi →
+            </button>
+        </article>
+
+        <article class="action-card"
+        style="background-image:url('https://images.contentstack.io/v3/assets/blt0e5ec1de4817c440/blt635cafe3e08e1d4a/65ce67d33bca3a5f927b5463/James-Balog-fire_flames.jpg')">
+            <span>🔥</span>
+            <h3>Kebakaran Hutan</h3>
+            <p>Pelajari cara menghindari api dan paparan asap.</p>
+            <button class="action-detail-btn" onclick="bukaPanduan('kebakaran')">
+                Lihat panduan mitigasi →
+            </button>
+        </article>
+
+    </div>
+</section>
+
+<!-- POPUP PANDUAN GEO ACTION -->
+<div id="panduan-modal" class="panduan-modal"
+     onclick="tutupPanduan(event)">
+
+    <div class="panduan-box" role="dialog"
+         aria-modal="true" aria-labelledby="panduan-title"
+         onclick="event.stopPropagation()">
+
+        <button class="panduan-close"
+                onclick="tutupPanduan()"
+                aria-label="Tutup panduan">✕</button>
+
+        <div class="panduan-header">
+            <span id="panduan-icon"></span>
+            <div>
+                <h2 id="panduan-title"></h2>
+                <p id="panduan-subtitle"></p>
             </div>
+        </div>
 
-            <div class="action-grid">
-                <article class="action-card">
-                    <span>🛡️</span>
-                    <h3>Sebelum Bencana</h3>
-                    <p>Kenali risiko, siapkan tas siaga, dan ketahui jalur evakuasi.</p>
-                </article>
+        <div id="panduan-content" class="panduan-content"></div>
 
-                <article class="action-card">
-                    <span>🚨</span>
-                    <h3>Saat Bencana</h3>
-                    <p>Utamakan keselamatan dan ikuti arahan petugas berwenang.</p>
-                </article>
-
-                <article class="action-card">
-                    <span>🤝</span>
-                    <h3>Setelah Bencana</h3>
-                    <p>Periksa kondisi sekitar dan ikuti informasi resmi sebelum kembali.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- ALERT DAN LAPORAN -->
-        <section class="section bottom-grid">
-            <article class="information-panel" id="alert">
-
-<div class="panel-icon">🚩</div>
-<div>
-  <h3>Geo Alert</h3>
-  <p id="geo-alert-status">Memuat informasi kebencanaan...</p>
-  <div id="geo-alert-list">
-    <p>Mengambil informasi dari MAGMA Indonesia...</p>
-  </div>
-  <small>
-    Sumber: MAGMA Indonesia - PVMBG dan BMKG.
-    Bukan kanal peringatan resmi PVMBG.
-  </small>
+        <div class="panduan-footer">
+            <span>📚 Edukasi kesiapsiagaan SIGAP-GEO</span>
+            <button onclick="tutupPanduan()">Tutup Panduan</button>
+        </div>
+    </div>
 </div>
 
-            </article>
 
-            <article class="information-panel" id="laporan">
-                <div class="panel-icon">📝</div>
-                <div>
-                    <h3>Geo Report</h3>
-                    <p>
-                        Fitur laporan masyarakat akan dikembangkan
-                        pada tahap berikutnya.
-                    </p>
-                </div>
-            </article>
-        </section>
+
+
+        
+<!-- GEO ALERT -->
+<section class="section" id="alert">
+  <div class="information-panel">
+    <div class="panel-icon">🚩</div>
+    <div>
+      <h3>Sigap Alert</h3>
+      <p id="geo-alert-status">Memuat informasi kebencanaan...</p>
+      <div id="geo-alert-list">
+        <p>Mengambil informasi dari MAGMA Indonesia...</p>
+      </div>
+      <small>
+        Sumber: MAGMA Indonesia - PVMBG dan BMKG.
+        Bukan kanal peringatan resmi PVMBG.
+      </small>
+    </div>
+  </div>
+</section>
+
+<!-- GEO REPORT CENTER -->
+<section class="section" id="laporan">
+  
+
+<!-- GEO REPORT PREMIUM BANNER -->
+<div class="geo-report-banner" style="
+  position:relative;
+  overflow:hidden;
+  min-height:210px;
+  padding:30px 35px;
+  margin-bottom:22px;
+  border-radius:18px;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(5,25,58,.97) 0%,rgba(5,35,75,.88) 48%,rgba(5,35,75,.12) 100%),
+    url('/geo-report-banner.jpg') center 48%/cover;
+  box-shadow:0 10px 28px rgba(10,40,85,.18);
+">
+  <div style="position:relative;z-index:2;max-width:570px;">
+    <span style="
+      display:inline-block;padding:6px 12px;
+      border:1px solid #ffffff55;border-radius:30px;
+      background:#ffffff18;font-size:11px;
+      font-weight:700;letter-spacing:1.3px;">
+      SIGAP-GEO • COMMUNITY REPORTING
+    </span>
+
+    <h2 style="font-size:32px;margin:14px 0 8px;color:white;">
+      Geo Report Center
+    </h2>
+
+    <p style="font-size:14px;line-height:1.7;color:#e5efff;margin:0;">
+      Laporkan kejadian bencana di sekitar Anda.
+      Informasi masyarakat membantu proses verifikasi,
+      pemantauan, dan kesiapsiagaan bencana.
+    </p>
+  </div>
+</div>
+<!-- END GEO REPORT PREMIUM BANNER -->
+
+
+
+  
+
+<!-- GEO REPORT STATISTICS -->
+<div style="
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:14px;
+">
+
+  <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #9cc9ef;border-radius:13px;padding:12px 15px;min-height:68px;box-shadow:0 3px 10px #1e3a8a0b;">
+    <div style="width:39px;height:39px;flex-shrink:0;border-radius:50%;background:#e0efff;display:flex;align-items:center;justify-content:center;font-size:20px;">🔷</div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#26364d;">Total Laporan</div>
+      <h2 id="report-total" style="font-size:23px;line-height:1.1;margin:3px 0;color:#142d50;">0</h2>
+      <small style="font-size:10px;color:#64748b;">Laporan tercatat</small>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e7eaf0;border-radius:13px;padding:12px 15px;min-height:68px;box-shadow:0 3px 10px #1e3a8a0b;">
+    <div style="width:39px;height:39px;flex-shrink:0;border-radius:50%;background:#fff2d8;display:flex;align-items:center;justify-content:center;font-size:20px;">⏳</div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#26364d;">Menunggu Verifikasi</div>
+      <h2 id="report-pending" style="font-size:23px;line-height:1.1;margin:3px 0;color:#142d50;">0</h2>
+      <small style="font-size:10px;color:#64748b;">Perlu pemeriksaan</small>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e7eaf0;border-radius:13px;padding:12px 15px;min-height:68px;box-shadow:0 3px 10px #1e3a8a0b;">
+    <div style="width:39px;height:39px;flex-shrink:0;border-radius:50%;background:#e5f0ff;display:flex;align-items:center;justify-content:center;font-size:20px;">🎧</div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#26364d;">Dalam Penanganan</div>
+      <h2 id="report-process" style="font-size:23px;line-height:1.1;margin:3px 0;color:#142d50;">0</h2>
+      <small style="font-size:10px;color:#64748b;">Sedang ditindaklanjuti</small>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e7eaf0;border-radius:13px;padding:12px 15px;min-height:68px;box-shadow:0 3px 10px #1e3a8a0b;">
+    <div style="width:39px;height:39px;flex-shrink:0;border-radius:50%;background:#dcfce9;display:flex;align-items:center;justify-content:center;font-size:20px;">✅</div>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#26364d;">Selesai</div>
+      <h2 id="report-done" style="font-size:23px;line-height:1.1;margin:3px 0;color:#142d50;">0</h2>
+      <small style="font-size:10px;color:#64748b;">Laporan selesai</small>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- GEO REPORT TWO COLUMN LAYOUT -->
+<div style="
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);
+  gap:14px;
+  align-items:stretch;
+">
+
+  <!-- KOLOM KIRI: FORM -->
+  <div class="information-panel" style="
+    display:block;
+    padding:20px;
+    margin:0;
+    border-radius:14px;
+    background:white;
+  ">
+    <h2 style="margin:0 0 4px;color:#17345b;">
+      📄 Buat Laporan Bencana
+    </h2>
+    <p style="margin:0 0 16px;font-size:12px;color:#64748b;">
+      Lengkapi informasi kejadian dengan benar dan akurat.
+    </p>
+
+    <form id="geo-report-form">
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:13px 16px;
+      ">
+        <div>
+          <label for="report-name">👤 Nama Pelapor <b style="color:red">*</b></label>
+          <input id="report-name" type="text"
+            placeholder="Nama Anda" required maxlength="60"
+            style="width:100%;padding:11px;margin-top:6px;border-radius:7px;">
+        </div>
+
+        <div>
+          <label for="report-type">⚠️ Jenis Bencana <b style="color:red">*</b></label>
+          <select id="report-type" required
+            style="width:100%;padding:11px;margin-top:6px;border-radius:7px;">
+            <option value="">Pilih jenis bencana</option>
+            <option>Banjir</option>
+            <option>Tanah longsor</option>
+            <option>Gempa bumi</option>
+            <option>Gunung api</option>
+            <option>Tsunami</option>
+            <option>Kebakaran</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="report-location">📍 Lokasi Kejadian <b style="color:red">*</b></label>
+          <input id="report-location" type="text"
+            placeholder="Desa, kecamatan, kabupaten"
+            required maxlength="180"
+            style="width:100%;padding:11px;margin-top:6px;border-radius:7px;">
+        </div>
+
+        <div>
+          <label for="report-date">🗓 Waktu Kejadian <b style="color:red">*</b></label>
+          <input id="report-date" type="datetime-local"
+            required style="width:100%;padding:11px;margin-top:6px;border-radius:7px;">
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label for="report-description">📝 Deskripsi Kejadian <b style="color:red">*</b></label>
+        <textarea id="report-description" rows="4"
+          maxlength="1500" required
+          placeholder="Ceritakan kondisi, dampak, dan kronologi kejadian secara singkat dan jelas..."
+          style="width:100%;padding:11px;margin-top:6px;border-radius:7px;resize:vertical;"></textarea>
+      </div>
+
+      <div style="margin-top:13px;">
+        <label for="report-photo">📷 Foto Bukti Kejadian (Opsional)</label>
+        <input id="report-photo" type="file"
+          accept="image/*"
+          style="display:block;margin-top:9px;max-width:100%;">
+      </div>
+
+      <button type="submit" style="
+        margin-top:16px;
+        padding:12px 22px;
+        border:0;
+        border-radius:9px;
+        background:#0866c6;
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+      ">
+        ➤ Kirim Laporan
+      </button>
+    </form>
+  </div>
+
+  <!-- KOLOM KANAN: RIWAYAT -->
+  <div class="information-panel" style="
+    display:block;
+    padding:18px;
+    margin:0;
+    border-radius:14px;
+    background:white;
+    min-width:0;
+  ">
+    <h2 style="margin:0 0 5px;color:#17345b;">
+      🔷 Riwayat Laporan
+    </h2>
+    <p style="font-size:12px;color:#64748b;margin:0 0 15px;">
+      Daftar laporan masyarakat dan status verifikasinya.
+    </p>
+
+    <div id="geo-report-list">
+      <p>Belum ada laporan yang ditampilkan.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- RESPONSIVE GEO REPORT -->
+<style>
+@media (max-width: 850px) {
+  #laporan > div[style*="grid-template-columns:repeat(4"] {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+
+  #laporan > div[style*="grid-template-columns:minmax(0,1.65fr"] {
+    grid-template-columns:1fr !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #geo-report-form > div:first-child {
+    grid-template-columns:1fr !important;
+  }
+}
+</style>
+
+</section>
+
+
+<!-- SIGAP HISTORY -->
+<section class="section" id="history">
+
+  <div class="section-heading">
+    <div>
+      <h2>◷ Sigap History</h2>
+      <p>Jejak riwayat kejadian bencana geologi di Indonesia.</p>
+    </div>
+  </div>
+
+  <div style="
+    background:linear-gradient(110deg,#102b50,#17619a);
+    color:white;border-radius:15px;padding:24px;
+    margin-bottom:18px;
+  ">
+    <span style="font-size:11px;letter-spacing:1px;">
+      HISTORI KEBENCANAAN INDONESIA
+    </span>
+    <h2 style="font-size:25px;color:white;margin:10px 0;">
+      Merekam Kejadian, Membangun Kesiapsiagaan.
+    </h2>
+    <p style="font-size:13px;line-height:1.7;color:#e4efff;margin:0;">
+      Pelajari riwayat aktivitas gunung api, gempa bumi,
+      dan gerakan tanah melalui informasi kebencanaan.
+    </p>
+  </div>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px;margin-bottom:18px;
+  ">
+
+    <article class="information-panel" style="display:block;padding:12px;">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/8/86/Mount_Merapi_Eruption_%285134086587%29.jpg"
+        alt="Dokumentasi erupsi Gunung Merapi"
+        style="width:100%;height:125px;object-fit:cover;border-radius:9px;"
+      >
+      <h3 style="font-size:16px;margin:12px 0 5px;">🌋 Gunung Api</h3>
+      <p style="font-size:12px;">Riwayat aktivitas dan status gunung api.</p>
+    </article>
+
+    <article class="information-panel" style="display:block;padding:12px;">
+      <img
+        src="https://img.zeit.de/politik/ausland/2023-02/erdbeben-sicherheit-gebaeude-steuer-bild/square__960x960"
+        alt="Dokumentasi dampak gempa bumi"
+        style="width:100%;height:125px;object-fit:cover;border-radius:9px;"
+      >
+      <h3 style="font-size:16px;margin:12px 0 5px;">〰 Gempa Bumi</h3>
+      <p style="font-size:12px;">Riwayat kejadian gempa dan informasi lokasi.</p>
+    </article>
+
+    <article class="information-panel" style="display:block;padding:12px;">
+      <img
+        src="https://images.bisnis.com/photos/2024/03/25/201522/longsor_1.jpg"
+        alt="Dokumentasi kejadian tanah longsor"
+        style="width:100%;height:125px;object-fit:cover;border-radius:9px;"
+      >
+      <h3 style="font-size:16px;margin:12px 0 5px;">⛰️ Gerakan Tanah</h3>
+      <p style="font-size:12px;">Riwayat laporan gerakan tanah dan longsor.</p>
+    </article>
+
+  </div>
+
+  <div class="information-panel" style="display:block;padding:18px;">
+    <h3 style="font-size:17px;margin-top:0;">📚 Riwayat Kejadian</h3>
+    <p style="font-size:12px;color:#64748b;">
+      Informasi kejadian yang berhasil diperoleh dari layanan data.
+    </p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+      <select id="history-filter" style="padding:10px;border-radius:8px;">
+        <option value="semua">Semua Jenis Bencana</option>
+        <option value="gunung">Gunung Api</option>
+        <option value="gempa">Gempa Bumi</option>
+        <option value="tanah">Gerakan Tanah</option>
+      </select>
+
+      <button type="button" onclick="muatSigapHistory()">
+        ↻ Muat Ulang
+      </button>
+    </div>
+
+    <div id="history-list">
+      <p>Menyiapkan data riwayat...</p>
+    </div>
+  </div>
+
+  <p style="font-size:11px;color:#64748b;margin-top:12px;">
+    Sumber data: MAGMA Indonesia (PVMBG) dan BMKG sesuai jenis data.
+    Foto merupakan dokumentasi ilustratif, bukan foto kejadian tertentu.
+    SIGAP-GEO bukan kanal peringatan resmi PVMBG.
+  </p>
+
+</section>
+<!-- AKHIR SIGAP HISTORY -->
+
 
 <!-- GEO GAME -->
 <section class="section" id="game">
     <div class="section-header">
-        <h2>🎮 Geo Game</h2>
+        <h2>🎮 Sigap Game</h2>
         <p>Belajar kesiapsiagaan bencana melalui permainan interaktif.</p>
     </div>
 
    
 <div class="information-panel game-panel">
+
+    <div class="game-layout">
+
+  <div class="game-scene">
+    <div class="game-scene-icons">
+        <span>🌋</span>
+        <span>🌊</span>
+        <span>🌧️</span>
+        <span>⛰️</span>
+        <span>🎒</span>
+        <span>⛺</span>
+    </div>
+
+    <div>
+        <div class="game-scene-title">
+            Siap Menghadapi Bencana?
+        </div>
+        <p class="game-scene-description">
+            Kenali ancaman, siapkan perlengkapan,
+            dan lindungi diri serta keluarga.
+        </p>
+    </div>
+</div>
+
   <div>
     <h3>🧠 Kuis Siaga Bencana</h3>
 
@@ -291,9 +712,45 @@ Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
     </div>
   </div>
 </div>
+</div>
 
 </section>
 <!-- AKHIR GEO GAME -->
+
+<!-- LEADERBOARD SIGAP-GEO -->
+<section id="leaderboard" class="section">
+    <div class="leaderboard-card">
+        <div class="leaderboard-heading">
+            <div>
+                <h2>🏆 Leaderboard SIGAP-GEO</h2>
+                <p>10 pemain terbaik hari ini</p>
+            </div>
+            <span id="leaderboard-date"></span>
+        </div>
+
+        <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Peringkat</th>
+                        <th>Nama Pemain</th>
+                        <th>Skor</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-data">
+                    <tr>
+                        <td colspan="3">Memuat peringkat...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p id="leaderboard-status">
+            Peringkat diperbarui otomatis.
+        </p>
+    </div>
+</section>
+<!-- AKHIR LEADERBOARD -->
+
 
         <footer>
             <p>
@@ -314,6 +771,7 @@ Data diperbarui secara berkala sesuai ketersediaan layanan masing-masing.
 <script>
     // Membuat peta Indonesia
     const map = L.map("map").setView([-8.2, 115.1], 8);
+    window.sigapMap = map;
 
     // Peta dasar OpenStreetMap
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -384,10 +842,13 @@ div.style.maxWidth = "200px";
 div.style.fontSize = "10px";
 
   div.innerHTML = `
-    <strong style="font-size:12px;">
-      Keterangan Layer Aktif
-    </strong>
-
+    <div class="sigap-legend-heading">
+      <strong>Keterangan Layer Aktif</strong>
+      <button type="button" class="sigap-legend-toggle"
+        aria-label="Minimalkan keterangan peta" aria-expanded="true"
+        title="Minimalkan keterangan">−</button>
+    </div>
+    <div class="sigap-legend-body">
     <div id="legend-layer-list" style="margin-top:10px;">
       Memuat layer...
     </div>
@@ -417,7 +878,18 @@ div.style.fontSize = "10px";
       Sumber: MAGMA Indonesia - PVMBG.
       Warna mengikuti simbologi asli WMS.
     </small>
+    </div>
   `;
+
+  const legendToggle = div.querySelector(".sigap-legend-toggle");
+  L.DomEvent.on(legendToggle, "click", function () {
+    const collapsed = div.classList.toggle("legend-collapsed");
+    legendToggle.textContent = collapsed ? "+" : "−";
+    legendToggle.setAttribute("aria-expanded", String(!collapsed));
+    legendToggle.setAttribute("aria-label",
+      collapsed ? "Buka keterangan peta" : "Minimalkan keterangan peta");
+    legendToggle.title = collapsed ? "Buka keterangan" : "Minimalkan keterangan";
+  });
 
   L.DomEvent.disableClickPropagation(div);
 
@@ -1070,8 +1542,83 @@ function tampilkanPertanyaanGame() {
 
   sudahMenjawabGame = false;
   sisaWaktuGame = 35;
-
+perbaruiTimerGame();
   const soal = daftarPertanyaanGame[nomorGame];
+const areaGame = document.getElementById("game");
+const sceneGame = areaGame.querySelector(".game-scene");
+
+const kataSoal = soal.tanya.toLowerCase();
+
+
+
+// Menentukan gambar berdasarkan isi pertanyaan
+let gambarGame = "/bg-tas-siaga.png";
+
+if (
+    kataSoal.includes("gempa")
+) {
+    gambarGame = "/bg-gempa.png";
+
+} else if (
+    kataSoal.includes("tsunami") ||
+    kataSoal.includes("gelombang")
+) {
+    gambarGame = "/bg-tsunami.png";
+
+} else if (
+    kataSoal.includes("gunung") ||
+    kataSoal.includes("vulkanik") ||
+    kataSoal.includes("abu") ||
+    kataSoal.includes("letusan") ||
+    kataSoal.includes("kawah")
+) {
+    gambarGame = "/bg-gunung.png";
+
+} else if (
+    kataSoal.includes("banjir")
+) {
+    gambarGame = "/bg-banjir.png";
+
+} else if (
+    kataSoal.includes("longsor")
+) {
+    gambarGame = "/bg-longsor.png";
+
+} else if (
+    kataSoal.includes("cuaca") ||
+    kataSoal.includes("petir") ||
+    kataSoal.includes("angin")
+) {
+    gambarGame = "/bg-cuaca.png";
+
+} else if (
+    kataSoal.includes("kebakaran") ||
+    kataSoal.includes("api")
+) {
+    gambarGame = "/bg-kebakaran.png";
+
+} else if (
+    kataSoal.includes("evakuasi")
+) {
+    gambarGame = "/bg-evakuasi.png";
+
+} else if (
+    kataSoal.includes("pertolongan") ||
+    kataSoal.includes("luka") ||
+    kataSoal.includes("korban")
+) {
+    gambarGame = "/bg-pertolongan.png";
+}
+
+// Pasang gambar pada panel kiri
+areaGame.style.backgroundImage = "none";
+sceneGame.style.backgroundImage = `url("${gambarGame}")`;
+sceneGame.style.backgroundSize = "auto 145%";
+sceneGame.style.backgroundPosition = "center";
+sceneGame.style.backgroundRepeat = "no-repeat";
+sceneGame.style.minHeight = "560px";
+
+
 
   document.getElementById("game-progress").textContent =
     `Pertanyaan ${nomorGame + 1} dari 10`;
@@ -1142,24 +1689,537 @@ function lanjutGame() {
   tampilkanPertanyaanGame();
 }
 
-function selesaiGame() {
-  clearInterval(timerGame);
 
-  const totalWaktu = Math.floor((Date.now() - waktuMulaiGame) / 1000);
-  const menit = Math.floor(totalWaktu / 60);
-  const detik = totalWaktu % 60;
+async function selesaiGame() {
+    clearInterval(timerGame);
 
-  document.getElementById("game-play").style.display = "none";
-  document.getElementById("game-result").style.display = "block";
+    const totalWaktu = Math.floor(
+        (Date.now() - waktuMulaiGame) / 1000
+    );
 
-  document.getElementById("game-final-score").textContent =
-    namaPemainGame + " mendapatkan " + skorGame + " poin.";
+    const menit = Math.floor(totalWaktu / 60);
+    const detik = totalWaktu % 60;
 
-  document.getElementById("game-final-time").textContent =
-    "Waktu pengerjaan: " + menit + " menit " + detik + " detik.";
+    document.getElementById("game-play").style.display = "none";
+    document.getElementById("game-result").style.display = "block";
+
+    document.getElementById("game-final-score").textContent =
+        namaPemainGame + " mendapatkan " + skorGame + " poin.";
+
+    document.getElementById("game-final-time").textContent =
+        "Waktu pengerjaan: " + menit + " menit " + detik + " detik.";
+
+    // Simpan skor ke database Redis
+    try {
+        const response = await fetch("/api/leaderboard", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nama: namaPemainGame,
+                skor: skorGame
+            })
+        });
+
+        const hasil = await response.json();
+
+        if (!response.ok) {
+            throw new Error(hasil.message || "Gagal menyimpan skor");
+        }
+
+        console.log("Skor berhasil disimpan:", hasil);
+        await muatLeaderboard();
+
+    } catch (error) {
+        console.error("Gagal menyimpan leaderboard:", error);
+        alert("Skor belum berhasil disimpan. Silakan coba lagi.");
+    }
 }
 
 
+// ===================================
+// MENAMPILKAN LEADERBOARD TOP 10
+// ===================================
+
+async function muatLeaderboard() {
+    const tabel = document.getElementById("leaderboard-data");
+    const tanggal = document.getElementById("leaderboard-date");
+    const status = document.getElementById("leaderboard-status");
+
+    try {
+        const response = await fetch("/api/leaderboard");
+        if (!response.ok) throw new Error("Gagal mengambil data");
+
+        const hasil = await response.json();
+
+        tanggal.textContent = hasil.tanggal;
+
+        if (!hasil.data || hasil.data.length === 0) {
+            tabel.innerHTML = `
+                <tr>
+                    <td colspan="3">Belum ada pemain hari ini.</td>
+                </tr>`;
+            return;
+        }
+
+        tabel.innerHTML = hasil.data.map(pemain => {
+            let medali = pemain.peringkat;
+
+            if (pemain.peringkat === 1) medali = "🥇";
+            else if (pemain.peringkat === 2) medali = "🥈";
+            else if (pemain.peringkat === 3) medali = "🥉";
+
+            return `
+                <tr>
+                    <td>${medali}</td>
+                    <td>${escapeLeaderboardText(pemain.nama)}</td>
+                    <td>${pemain.skor} poin</td>
+                </tr>
+            `;
+        }).join("");
+
+        status.textContent = "Peringkat diperbarui otomatis.";
+
+    } catch (error) {
+        console.error("Leaderboard:", error);
+        status.textContent = "Leaderboard belum dapat dimuat.";
+    }
+}
+
+// Mencegah nama pemain memasukkan HTML
+function escapeLeaderboardText(teks) {
+    return String(teks).replace(/[&<>"']/g, karakter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[karakter]);
+}
+
+// Muat pertama kali dan perbarui setiap menit
+muatLeaderboard();
+setInterval(muatLeaderboard, 60000);
+
+
 </script>
+
+<script>
+// ===== PANDUAN INTERAKTIF GEO ACTION =====
+
+const materiPanduan = {
+    gunung: {
+        icon: "🌋",
+        judul: "Erupsi Gunung Api",
+        sub: "Panduan menghadapi ancaman vulkanik",
+        sebelum: "Kenali zona bahaya gunung api, siapkan masker, kacamata pelindung, tas siaga, dan jalur evakuasi.",
+        saat: "Ikuti arahan petugas. Jauhi kawasan rawan, lembah, dan alur sungai yang berhulu di gunung api. Lindungi pernapasan dari abu vulkanik.",
+        setelah: "Kembali hanya setelah dinyatakan aman. Hindari abu vulkanik dan gunakan pelindung saat membersihkannya.",
+        tip: "Jangan mendekati kawah atau aliran sungai berhulu gunung saat aktivitas vulkanik meningkat.",
+        sumber: "PVMBG, BNPB"
+    },
+    tsunami: {
+        icon: "🌊",
+        judul: "Tsunami",
+        sub: "Panduan keselamatan wilayah pesisir",
+        sebelum: "Kenali jalur evakuasi tsunami, lokasi tinggi, titik kumpul, dan tanda peringatan di wilayah pesisir.",
+        saat: "Jika merasakan gempa kuat atau lama di pesisir, segera evakuasi ke tempat tinggi atau menjauh ke daratan. Jangan menunggu peringatan resmi.",
+        setelah: "Jangan kembali ke pantai sampai pihak berwenang menyatakan kondisi aman. Waspadai gelombang susulan.",
+        tip: "Gempa kuat atau lama di pantai merupakan tanda alam untuk segera menyelamatkan diri.",
+        sumber: "BMKG, BNPB"
+    },
+    gempa: {
+        icon: "🌎",
+        judul: "Gempa Bumi",
+        sub: "Panduan perlindungan saat guncangan",
+        sebelum: "Amankan lemari dan benda berat, kenali tempat berlindung, serta siapkan perlengkapan darurat.",
+        saat: "Lakukan merunduk, berlindung, dan berpegangan. Jauhi kaca dan benda yang mudah jatuh. Jika berada di luar, jauhi bangunan dan tiang.",
+        setelah: "Keluar dengan hati-hati jika bangunan rusak. Waspadai gempa susulan dan jangan gunakan lift.",
+        tip: "Utamakan perlindungan kepala dan leher selama guncangan berlangsung.",
+        sumber: "BMKG, BNPB"
+    },
+    banjir: {
+        icon: "🌧️",
+        judul: "Banjir",
+        sub: "Panduan menghadapi ancaman banjir",
+        sebelum: "Pantau informasi cuaca, bersihkan saluran air, simpan dokumen penting, dan siapkan tas siaga.",
+        saat: "Menjauh dari arus banjir. Matikan listrik jika aman dilakukan dan segera evakuasi ke tempat yang lebih tinggi.",
+        setelah: "Pastikan bangunan dan instalasi listrik aman. Hindari kontak dengan air banjir yang mungkin tercemar.",
+        tip: "Jangan berjalan atau berkendara menerobos arus banjir.",
+        sumber: "BNPB, BMKG"
+    },
+    longsor: {
+        icon: "⛰️",
+        judul: "Tanah Longsor",
+        sub: "Panduan menghadapi pergerakan tanah",
+        sebelum: "Kenali daerah rawan longsor. Perhatikan retakan tanah, pohon miring, dan perubahan aliran air di lereng.",
+        saat: "Segera menjauh dari jalur longsoran menuju tempat aman. Hindari lembah dan aliran material longsor.",
+        setelah: "Jauhi lokasi longsor karena longsor susulan masih mungkin terjadi. Tunggu informasi dari petugas sebelum kembali.",
+        tip: "Hujan deras berkepanjangan di lereng rawan longsor perlu diwaspadai.",
+        sumber: "BNPB, PVMBG"
+    },
+    kebakaran: {
+        icon: "🔥",
+        judul: "Kebakaran Hutan",
+        sub: "Panduan menghadapi kebakaran dan asap",
+        sebelum: "Jangan membakar lahan. Kenali jalur keluar dan siapkan masker serta kebutuhan darurat.",
+        saat: "Menjauh dari api dan asap menuju area aman. Ikuti arahan petugas dan hindari jalur yang tertutup asap tebal.",
+        setelah: "Hindari area terbakar dan pantau kualitas udara. Kembali setelah dinyatakan aman oleh petugas.",
+        tip: "Paparan asap dapat membahayakan pernapasan. Batasi aktivitas di luar ruangan saat asap pekat.",
+        sumber: "BNPB, KLHK"
+    }
+};
+
+
+function bukaPanduan(jenis) {
+    const data = materiPanduan[jenis];
+    if (!data) return;
+
+    document.getElementById("panduan-icon").textContent = data.icon;
+    document.getElementById("panduan-title").textContent = data.judul;
+    document.getElementById("panduan-subtitle").textContent = data.sub;
+
+    document.getElementById("panduan-content").innerHTML = `
+        <div class="panduan-step sebelum">
+            <h3>🛡️ 01 — SEBELUM BENCANA</h3>
+            <p>${data.sebelum}</p>
+        </div>
+        <div class="panduan-step saat">
+            <h3>🚨 02 — SAAT BENCANA</h3>
+            <p>${data.saat}</p>
+        </div>
+        <div class="panduan-step setelah">
+            <h3>🤝 03 — SETELAH BENCANA</h3>
+            <p>${data.setelah}</p>
+        </div>
+        <div class="panduan-tip">
+            <strong>💡 TIPS KESELAMATAN</strong><br>
+            ${data.tip}
+        </div>
+        <p style="font-size:12px;color:#718096;">
+            Sumber referensi edukasi: ${data.sumber}.
+            Ikuti informasi dan arahan resmi sesuai wilayah.
+        </p>
+    `;
+
+    const modal = document.getElementById("panduan-modal");
+    modal.classList.add("aktif");
+    document.body.style.overflow = "hidden";
+}
+
+function tutupPanduan(event) {
+    if (event && event.target !== event.currentTarget) return;
+
+    document.getElementById("panduan-modal").classList.remove("aktif");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        const modal = document.getElementById("panduan-modal");
+        if (modal) {
+            modal.classList.remove("aktif");
+            document.body.style.overflow = "";
+        }
+    }
+});
+
+// ===================================
+// GEO REPORT - HUBUNGKAN FORM DAN API
+// ===================================
+
+const formGeoReport = document.getElementById("geo-report-form");
+
+
+async function muatGeoReport() {
+    const daftar = document.getElementById("geo-report-list");
+
+    try {
+        const response = await fetch("/api/geo-report");
+        if (!response.ok) throw new Error("Gagal mengambil laporan");
+
+        const hasil = await response.json();
+        const laporan = hasil.data || [];
+
+        document.getElementById("report-total").textContent = laporan.length;
+        document.getElementById("report-pending").textContent =
+            laporan.filter(x => x.status === "Menunggu Verifikasi").length;
+        document.getElementById("report-process").textContent =
+            laporan.filter(x => x.status === "Dalam Penanganan").length;
+        document.getElementById("report-done").textContent =
+            laporan.filter(x => x.status === "Selesai").length;
+
+        daftar.replaceChildren();
+
+        if (laporan.length === 0) {
+            daftar.textContent = "Belum ada laporan masyarakat.";
+            return;
+        }
+
+        laporan.forEach(item => {
+            const kartu = document.createElement("div");
+            kartu.style.cssText = `
+                display:flex;
+                gap:12px;
+                padding:11px;
+                margin-bottom:12px;
+                background:#fff;
+                border:1px solid #e5eaf1;
+                border-radius:13px;
+                box-shadow:0 3px 10px rgba(15,40,80,.05);
+                align-items:flex-start;
+            `;
+
+            const thumbnail = document.createElement("div");
+            thumbnail.style.cssText = `
+                width:82px;
+                height:82px;
+                flex-shrink:0;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                border-radius:10px;
+                background:linear-gradient(145deg,#dceeff,#edf5ff);
+                font-size:35px;
+            `;
+
+            const ikonBencana = {
+                "Banjir": "🌊",
+                "Tanah longsor": "⛰️",
+                "Gempa bumi": "🌏",
+                "Gunung api": "🌋",
+                "Tsunami": "🌊",
+                "Kebakaran": "🔥"
+            };
+
+           
+if (item.foto) {
+    const gambar = document.createElement("img");
+    gambar.src = item.foto;
+    gambar.alt = "Foto bukti " + item.jenis;
+    gambar.style.cssText = `
+        width:82px;
+        height:82px;
+        object-fit:cover;
+        border-radius:10px;
+        flex-shrink:0;
+    `;
+    thumbnail.appendChild(gambar);
+} else {
+    thumbnail.textContent = ikonBencana[item.jenis] || "🚨";
+}
+
+
+            const isi = document.createElement("div");
+            isi.style.cssText = `
+                flex:1;
+                min-width:0;
+            `;
+
+            const barisAtas = document.createElement("div");
+            barisAtas.style.cssText = `
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                gap:8px;
+                flex-wrap:wrap;
+                margin-bottom:8px;
+            `;
+
+            const judul = document.createElement("strong");
+            judul.textContent = "🚩 " + item.jenis;
+            judul.style.cssText = "font-size:13px;color:#193653;";
+
+            const status = document.createElement("span");
+            status.textContent = item.status;
+            status.style.cssText = `
+                font-size:10px;
+                font-weight:700;
+                padding:5px 8px;
+                border-radius:20px;
+                background:${
+                    item.status === "Selesai" ? "#dcfce7" :
+                    item.status === "Dalam Penanganan" ? "#dbeafe" :
+                    "#fff0c2"
+                };
+                color:${
+                    item.status === "Selesai" ? "#15803d" :
+                    item.status === "Dalam Penanganan" ? "#1d4ed8" :
+                    "#9a6700"
+                };
+            `;
+
+            barisAtas.append(judul, status);
+
+            const lokasi = document.createElement("p");
+            lokasi.textContent = "📍 " + item.lokasi;
+            lokasi.style.cssText = `
+                font-size:11px;
+                color:#64748b;
+                margin:4px 0;
+                overflow-wrap:anywhere;
+            `;
+
+            const waktu = document.createElement("p");
+            waktu.textContent = "🕒 " + item.waktu;
+            waktu.style.cssText = `
+                font-size:10px;
+                color:#64748b;
+                margin:4px 0;
+            `;
+
+            const deskripsi = document.createElement("p");
+            deskripsi.textContent = item.deskripsi;
+            deskripsi.style.cssText = `
+                font-size:11px;
+                color:#475569;
+                line-height:1.5;
+                margin:7px 0 0;
+                display:-webkit-box;
+                -webkit-line-clamp:2;
+                -webkit-box-orient:vertical;
+                overflow:hidden;
+            `;
+
+            isi.append(barisAtas, lokasi, waktu, deskripsi);
+            kartu.append(thumbnail, isi);
+            daftar.appendChild(kartu);
+        });
+
+    } catch (error) {
+        console.error("Geo Report:", error);
+        daftar.textContent = "Gagal memuat laporan. Silakan coba lagi.";
+    }
+}
+
+
+if (formGeoReport) {
+    formGeoReport.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const tombol = formGeoReport.querySelector('button[type="submit"]');
+        tombol.disabled = true;
+        tombol.textContent = "Mengirim laporan...";
+
+try {
+       const dataLaporan = new FormData();
+
+dataLaporan.append("nama", document.getElementById("report-name").value);
+dataLaporan.append("jenis", document.getElementById("report-type").value);
+dataLaporan.append("lokasi", document.getElementById("report-location").value);
+dataLaporan.append("waktu", document.getElementById("report-date").value);
+dataLaporan.append("deskripsi", document.getElementById("report-description").value);
+
+const foto = document.getElementById("report-photo").files[0];
+
+if (foto) {
+    dataLaporan.append("foto", foto);
+}
+
+const response = await fetch("/api/geo-report", {
+    method: "POST",
+    body: dataLaporan
+});
+
+            const hasil = await response.json();
+
+            if (!response.ok) {
+                throw new Error(hasil.message || "Gagal mengirim laporan");
+            }
+
+            alert("Laporan berhasil dikirim!");
+            formGeoReport.reset();
+            await muatGeoReport();
+
+        } catch (error) {
+            alert(error.message);
+            console.error("Kirim Geo Report:", error);
+        } finally {
+            tombol.disabled = false;
+            tombol.textContent = "📤 Kirim Laporan";
+        }
+    });
+}
+
+// Muat laporan saat dashboard dibuka
+muatGeoReport();
+
+</script>
+
+
+<script>
+// Navigasi satu halaman: fitur muncul hanya saat menu dipilih.
+(function () {
+  const navLinks = Array.from(document.querySelectorAll('.nav-link[data-view]'));
+  const main = document.querySelector('.main-content');
+  const welcome = document.querySelector('.welcome-card');
+  const stats = document.querySelector('.dashboard-stats');
+  const sections = Array.from(main.querySelectorAll(':scope > .section'));
+  const footer = main.querySelector('footer');
+
+  function tampilkanHalaman(view, updateHash = true) {
+    const isDashboard = view === 'dashboard';
+    document.body.classList.toggle('dashboard-view', isDashboard);
+    if (welcome) welcome.hidden = !isDashboard;
+    if (stats) stats.hidden = !isDashboard;
+
+    sections.forEach(section => {
+      if (section === stats) return;
+      const tampil = isDashboard ? section.id === 'peta' : section.id === view;
+      section.hidden = !tampil;
+      section.style.display = tampil ? 'block' : 'none';
+    });
+    if (footer) footer.hidden = true;
+
+    navLinks.forEach(link => {
+      const aktif = link.dataset.view === view;
+      link.classList.toggle('active', aktif);
+      if (aktif) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (updateHash) history.replaceState(null, '', '#' + view);
+    if (view === 'peta' || isDashboard) {
+      window.setTimeout(() => {
+        if (window.sigapMap && typeof window.sigapMap.invalidateSize === 'function') {
+          window.sigapMap.invalidateSize({ pan: false });
+        }
+      }, 120);
+    }
+    main.scrollTop = 0;
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      tampilkanHalaman(link.dataset.view);
+    });
+  });
+
+  const requested = location.hash.replace('#', '');
+  const allowed = ['dashboard', 'magma', 'peta', 'aksi', 'alert', 'laporan', 'history', 'game', 'leaderboard'];
+  tampilkanHalaman(allowed.includes(requested) ? requested : 'dashboard', false);
+})();
+</script>
+
+
+<script>
+/* Tombol ringkas status sistem pada sidebar */
+(function () {
+  const status = document.getElementById('sidebar-status');
+  const toggle = status && status.querySelector('.status-toggle');
+  if (!status || !toggle) return;
+
+  toggle.addEventListener('click', function () {
+    const collapsed = status.classList.toggle('status-collapsed');
+    toggle.textContent = collapsed ? '+' : '−';
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('aria-label', collapsed ? 'Tampilkan status sistem' : 'Sembunyikan status sistem');
+    toggle.title = collapsed ? 'Tampilkan status' : 'Sembunyikan status';
+  });
+})();
+</script>
+
 </body>
 </html>

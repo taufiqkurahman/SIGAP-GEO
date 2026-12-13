@@ -994,3 +994,4188 @@ footer {
   font-size: 19px;
   padding: 17px 34px;
 }
+/* =================================
+   GEO GAME - MODERN DESIGN
+================================= */
+
+.game-panel {
+    background: linear-gradient(135deg, #ffffff, #e8f4ff);
+    border: 1px solid #d6e5f5;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 12px 35px rgba(30, 70, 120, 0.10);
+    max-width: 100%;
+}
+
+.game-panel h3 {
+    color: #173d68;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+#game-start {
+    padding: 25px;
+    background: linear-gradient(120deg, #e6f3ff, #e5fbf5);
+    border-radius: 18px;
+}
+
+#game-player {
+    width: 100%;
+    max-width: 420px;
+    padding: 15px;
+    border: 2px solid #c9dceb;
+    border-radius: 12px;
+    font-size: 17px;
+    margin: 12px 0 20px;
+}
+
+#game-play {
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+}
+
+#game-progress {
+    font-size: 19px;
+    font-weight: 800;
+    color: #2374b8;
+}
+
+#game-timer {
+    display: inline-block;
+    background: #fff0d9;
+    color: #d97706;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+#game-question {
+    font-size: 25px;
+    line-height: 1.5;
+    color: #173d68;
+    margin: 28px 0;
+}
+
+#game-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#game-options button {
+    min-height: 82px;
+    padding: 18px;
+    border: 2px solid #d5e3f0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffffff, #eff7ff);
+    color: #244665;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#game-options button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #d9efff, #d9fff3);
+    border-color: #2999c5;
+    transform: translateY(-3px);
+}
+
+#game-options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+#game-feedback {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 22px;
+}
+
+#game-score {
+    font-size: 22px;
+    font-weight: 900;
+    color: #147b64;
+    margin-top: 20px;
+}
+
+#game-next,
+#game-start button,
+#game-result button {
+    padding: 16px 28px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #1677c8, #08a99b);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(20, 120, 170, 0.2);
+}
+
+#game-next:hover,
+#game-start button:hover,
+#game-result button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+#game-result {
+    padding: 30px;
+    background: linear-gradient(135deg, #e2f5ff, #e3fff1);
+    border-radius: 18px;
+}
+
+#game-result h3 {
+    font-size: 28px;
+}
+
+@media (max-width: 700px) {
+    .game-panel {
+        padding: 16px;
+    }
+
+    #game-options {
+        grid-template-columns: 1fr;
+    }
+
+    #game-question {
+        font-size: 21px;
+    }
+}
+
+
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 38px;
+    letter-spacing: 15px;
+    background: linear-gradient(120deg, #8bd5ff, #c9f3df, #e5f5ff);
+}
+
+/* Suasana gunung berapi */
+#game.scene-gunung .information-panel::before {
+    content: "🌋 🏔️ ☁️ 🌲 🏔️";
+    background: linear-gradient(120deg, #ffcf9e, #f4e1c5, #b9d9ee);
+}
+
+/* Suasana pantai dan tsunami */
+#game.scene-pantai .information-panel::before {
+    content: "🌊 🏝️ 🥥 ☀️ 🚩";
+    background: linear-gradient(120deg, #80d9ff, #b4f0f5, #fff0b5);
+}
+
+/* Suasana hujan dan banjir */
+#game.scene-hujan .information-panel::before {
+    content: "🌧️ ☁️ ⛈️ 🌧️ 💧";
+    background: linear-gradient(120deg, #9eaccb, #c8d8ed, #dce8f4);
+}
+
+/* Suasana pendakian dan tas siaga */
+#game.scene-hiking .information-panel::before {
+    content: "🥾 🎒 🏕️ 🏔️ 🌲";
+    background: linear-gradient(120deg, #b4e4b7, #d8edbd, #c2e5f5);
+}
+
+/* ILUSTRASI LATAR GEO GAME */
+.game-scene {
+    min-height: 480px;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    background-image: url("/public/geo-game-illustration.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+    position: relative;
+}
+
+/* GEO GAME - SATU LATAR PEMANDANGAN */
+
+#game .game-panel {
+    background: linear-gradient(135deg, #edf7ff, #effbf4);
+    border: 1px solid #d6e5f5;
+    border-radius: 22px;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(380px, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.game-scene {
+    min-height: 520px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background-image: url("/geo-game-illustration.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+}
+
+.game-scene > * {
+    display: none;
+}
+
+/* Ikon petualangan di dalam pemandangan */
+.game-scene-icons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.65);
+    font-size: 32px;
+}
+
+/* Tulisan di pemandangan */
+.game-scene-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #123b55;
+    text-shadow: 0 2px 5px rgba(255,255,255,0.8);
+}
+
+.game-scene-description {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Area kuis */
+.game-layout > div:last-child {
+    min-width: 0;
+}
+
+#game-question {
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+#game-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .game-scene {
+        min-height: 300px;
+    }
+}
+
+/* GEO GAME - ILUSTRASI UTAMA */
+#game .information-panel::before {
+    display: none !important;
+}
+
+
+
+#game .game-scene {
+    min-height: 400px;
+    height: 420px;
+    background-color: #eaf6ff;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+
+/* Hilangkan ikon dan tulisan dekorasi lama */
+#game .game-scene-icons,
+#game .game-scene-title,
+#game .game-scene-description {
+    display: none !important;
+}
+/* PERBAIKAN TAMPILAN KUIS SIGAP-GEO */
+
+#game-play {
+    display: block;
+    width: 100%;
+}
+
+#game-question {
+    display: block !important;
+    visibility: visible !important;
+    font-size: 24px;
+    color: #173b62;
+    margin: 20px 0;
+}
+
+#game-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#game-options button {
+    display: block !important;
+    visibility: visible !important;
+    min-height: 65px;
+    padding: 16px;
+}
+
+#game-next {
+    display: none;
+    margin-top: 20px;
+}
+
+#game-feedback,
+#game-score,
+#game-progress {
+    display: block !important;
+}
+
+@media (max-width: 650px) {
+    #game-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LEADERBOARD SIGAP-GEO */
+.leaderboard-card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px rgba(20, 70, 120, 0.08);
+}
+
+.leaderboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.leaderboard-heading h2 {
+    color: #173b62;
+    margin: 0 0 8px;
+}
+
+.leaderboard-heading p {
+    color: #718096;
+    margin: 0;
+}
+
+#leaderboard-date {
+    background: #eaf5ff;
+    color: #1677b8;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.leaderboard-table-wrap {
+    overflow-x: auto;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    background: #edf7ff;
+    color: #173b62;
+    padding: 16px;
+}
+
+.leaderboard-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e5edf5;
+    color: #344b62;
+    font-weight: 600;
+}
+
+.leaderboard-table tbody tr:hover {
+    background: #f4fbff;
+}
+
+.leaderboard-table tbody tr:nth-child(1) td:first-child {
+    color: #d99b06;
+}
+
+#leaderboard-status {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+    .leaderboard-card {
+        padding: 16px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   SIGAP-GEO ACTION - PREMIUM DESIGN
+===================================== */
+
+#aksi .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#aksi .action-card {
+    position: relative;
+    min-height: 250px;
+    padding: 25px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 25px rgba(20, 40, 70, .15);
+    transition: transform .35s ease, box-shadow .35s ease;
+    isolation: isolate;
+}
+
+#aksi .action-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 20, 35, .05),
+        rgba(10, 20, 35, .85)
+    );
+}
+
+#aksi .action-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(20, 40, 70, .25);
+}
+
+#aksi .action-card span {
+    font-size: 35px;
+    margin-bottom: auto;
+}
+
+#aksi .action-card h3 {
+    color: white;
+    font-size: 19px;
+    margin: 20px 0 8px;
+}
+
+#aksi .action-card p {
+    color: #f1f5f9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#aksi .action-card details {
+    margin-top: 10px;
+    color: white;
+}
+
+#aksi .action-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 10px;
+    width: fit-content;
+}
+
+#aksi .action-card details ul {
+    background: rgba(10, 25, 40, .8);
+    border-radius: 12px;
+    padding: 15px 15px 15px 30px;
+    margin-top: 12px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    #aksi .action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #aksi .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== GEO ACTION POPUP ===== */
+
+#aksi .action-detail-btn {
+    width: fit-content;
+    margin-top: 10px;
+    padding: 12px 17px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 11px;
+    background: rgba(255,255,255,.2);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#aksi .action-detail-btn:hover {
+    background: white;
+    color: #173b62;
+    transform: translateY(-3px);
+}
+
+.panduan-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 18, 35, .78);
+    backdrop-filter: blur(7px);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.panduan-modal.aktif {
+    display: flex;
+}
+
+.panduan-box {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    animation: popupMasuk .3s ease;
+}
+
+@keyframes popupMasuk {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.panduan-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    border: none;
+    background: #edf2f7;
+    color: #173b62;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.panduan-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 45px 22px 0;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.panduan-header > span {
+    font-size: 45px;
+}
+
+.panduan-header h2 {
+    color: #173b62;
+    font-size: 24px;
+    margin: 0 0 6px;
+}
+
+.panduan-header p {
+    color: #718096;
+    margin: 0;
+    font-size: 13px;
+}
+
+.panduan-content {
+    display: grid;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.panduan-step {
+    padding: 18px;
+    border-radius: 15px;
+    line-height: 1.7;
+}
+
+.panduan-step h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.panduan-step p {
+    margin: 0;
+    font-size: 14px;
+    color: #344b62;
+}
+
+.panduan-step.sebelum { background: #eaf3ff; }
+.panduan-step.saat { background: #fff3e5; }
+.panduan-step.setelah { background: #e9f8ef; }
+
+.panduan-tip {
+    padding: 17px;
+    border-radius: 14px;
+    background: #102c46;
+    color: white;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.panduan-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.panduan-footer button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #1769aa;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .panduan-box { padding: 20px; }
+    .panduan-header h2 { font-size: 19px; }
+    .panduan-footer { align-items: stretch; flex-direction: column; }
+}
+
+
+/* =====================================================
+   SIGAP GEO — FINAL VISUAL REFRESH
+   Sidebar batik minimal, panorama, dan navigasi per menu
+   ===================================================== */
+:root {
+  --sigap-navy: #061d38;
+  --sigap-navy-2: #08284b;
+  --sigap-blue: #087cf0;
+  --sigap-gold: #e8b83f;
+}
+html, body { height: 100%; overflow: hidden; }
+body { background: #061b34; color: #f5f8ff; }
+.app { height: 100vh; min-height: 0; overflow: hidden; background: linear-gradient(135deg,#061a32,#08294d 60%,#04162b); }
+.sidebar {
+  position: relative; z-index: 20; width: 255px; height: 100vh; min-height: 0;
+  padding: 22px 17px 18px; overflow-y: auto; overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(24,104,166,.18),transparent 42%),
+    linear-gradient(180deg,#071d38 0%,#062747 58%,#041b34 100%);
+  border-right: 1px solid rgba(61,157,232,.35);
+  box-shadow: 10px 0 30px rgba(0,0,0,.22);
+}
+.sidebar::before, .sidebar::after { content:""; position:absolute; pointer-events:none; z-index:0; }
+.sidebar::before {
+  top:0; left:0; right:0; height:125px; opacity:.22;
+  background-image: radial-gradient(circle at 10px 10px, transparent 5px, #d8a936 5.6px, transparent 6.4px), radial-gradient(circle at 22px 22px, transparent 5px, #d8a936 5.6px, transparent 6.4px);
+  background-size:32px 32px; mask-image:linear-gradient(#000,transparent);
+}
+.sidebar::after {
+  right:-24px; bottom:-16px; width:150px; height:115px; opacity:.48;
+  background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 8px,rgba(231,184,63,.65) 9px 10px,transparent 11px 17px);
+}
+.brand, .menu-label, .sidebar nav, .sidebar-bottom { position:relative; z-index:1; }
+.brand { display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; margin:0 0 24px; padding:9px 8px 22px; border-bottom:2px solid transparent; border-image:linear-gradient(90deg,transparent,#e8b83f,transparent) 1; }
+.brand-icon { width:84px; height:68px; min-width:84px; background:transparent; border-radius:0; font-size:55px; filter:drop-shadow(0 5px 5px rgba(0,0,0,.3)); }
+.brand-text h2 { font-size:25px; letter-spacing:.5px; margin:0 0 3px; }
+.brand-text h2::first-line { color:#fff; }
+.brand-text small { color:#d5e2f1; font-size:10px; line-height:1.45; }
+.menu-label { color:#efc44f; font-size:11px; letter-spacing:1.2px; margin:0 0 12px; padding:0 12px; }
+.sidebar nav { gap:6px; }
+.nav-link {
+  min-height:45px; display:flex; align-items:center; gap:10px; padding:5px 9px;
+  border:1px solid rgba(97,151,202,.10); border-radius:13px;
+  color:#eef5ff; background:rgba(3,24,47,.38); font-size:13px; font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025); transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.nav-link:hover { transform:translateX(3px); background:rgba(27,72,116,.75); color:#fff; }
+.nav-link.active { background:linear-gradient(100deg,#087ef2,#0754bd); border-color:#2798ff; color:#fff; box-shadow:0 0 0 1px rgba(56,161,255,.35),0 0 17px rgba(0,128,255,.48),inset 0 1px 0 rgba(255,255,255,.22); }
+.nav-icon { width:35px; height:35px; flex:0 0 35px; display:grid; place-items:center; border-radius:10px; color:white; font-size:20px; font-weight:800; box-shadow:inset 0 1px 0 rgba(255,255,255,.22); }
+.icon-dashboard {background:linear-gradient(145deg,#20a9ff,#0870d9)}
+.icon-magma {background:linear-gradient(145deg,#ff625e,#d92736)}
+.icon-map {background:linear-gradient(145deg,#18c991,#079d70)}
+.icon-action {background:linear-gradient(145deg,#a35cf4,#6426c6)}
+.icon-alert {background:linear-gradient(145deg,#ffad35,#f07819)}
+.icon-report {background:linear-gradient(145deg,#5ca9f3,#2864bd)}
+.icon-history {background:linear-gradient(145deg,#32a6e9,#1766bd)}
+.icon-game {background:linear-gradient(145deg,#df76e9,#ad43c9)}
+.icon-rank {background:linear-gradient(145deg,#ffd34d,#ed9d0b)}
+.sidebar-bottom { display:flex; align-items:flex-start; gap:9px; margin-top:22px; padding:18px 9px 4px; border-top:2px solid transparent; border-image:linear-gradient(90deg,transparent,#e8b83f,transparent) 1; color:#fff; font-size:12px; }
+.status-indicator { width:10px; height:10px; margin-top:3px; box-shadow:0 0 10px #32e778; }
+.sidebar-status-copy { display:flex; flex-direction:column; gap:4px; }
+.sidebar-status-copy strong { font-size:12px; color:#fff; }
+.sidebar-status-copy small { color:#b9cbe0; font-size:9px; }
+.main-content { height:100vh; min-height:0; overflow-y:auto; overflow-x:hidden; padding:0 28px 20px; background:radial-gradient(ellipse at 60% 0%,rgba(23,86,143,.25),transparent 42%),#061d38; }
+.topbar {
+  position:relative; min-height:112px; margin:0 -28px 17px; padding:18px 30px;
+  display:flex; justify-content:flex-end; align-items:flex-start; overflow:hidden;
+  background:linear-gradient(90deg,rgba(3,25,51,.15),rgba(3,25,51,.04)),url('/sigap-panorama.png') center 43%/cover no-repeat;
+  border-bottom:1px solid rgba(104,185,245,.42); box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+.topbar::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(3,23,47,.15),transparent 55%,rgba(3,23,47,.18)); pointer-events:none; }
+.topbar-spacer { flex:1; }
+.topbar-right { position:relative; z-index:1; gap:12px; }
+.live-badge { display:flex; align-items:center; gap:8px; padding:9px 14px; color:#f4f8ff; background:rgba(6,31,60,.82); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px); font-size:11px; text-transform:none; }
+.live-badge i { width:9px; height:9px; display:inline-block; border-radius:50%; background:#20e66d; box-shadow:0 0 10px #20e66d; }
+.topbar-icon, .profile { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.2); border-radius:50%; color:#fff; background:rgba(6,31,60,.82); font-size:18px; }
+.profile { font-size:12px; }
+.welcome-card { min-height:116px; margin-bottom:18px; padding:22px 26px; border:1px solid rgba(47,160,255,.75); border-radius:15px; background:linear-gradient(90deg,rgba(4,43,88,.96),rgba(6,56,112,.83) 56%,rgba(5,39,77,.35)),url('/sigap-panorama.png') right 55%/cover no-repeat; box-shadow:0 0 18px rgba(0,126,255,.16),inset 0 1px 0 rgba(255,255,255,.1); }
+.welcome-tag { color:#ffd34d; margin-bottom:8px; font-size:10px; }
+.welcome-card h2 { color:#fff; font-size:22px; margin-bottom:6px; }
+.welcome-card p:last-child { color:#e3efff; font-size:12px; }
+.welcome-icon { display:none; }
+.section { margin-bottom:18px; }
+.section-heading { margin-bottom:11px; }
+.section-heading h2 { color:#f3f7ff; font-size:17px; }
+.section-heading p { color:#a9bed5; }
+.dashboard-stats .section-heading { margin-bottom:10px; }
+.stats-grid { gap:12px; }
+.stat-card { min-height:96px; padding:13px 15px; border-radius:13px; border:1px solid rgba(255,255,255,.45); box-shadow:0 6px 18px rgba(0,0,0,.15); }
+.stat-card:nth-child(1) { background:linear-gradient(135deg,#f7d7dc,#f3c3cc); }
+.stat-card:nth-child(2) { background:linear-gradient(135deg,#d9edff,#b8d9f7); }
+.stat-card:nth-child(3) { background:linear-gradient(135deg,#fff1cf,#f2dfae); }
+.stat-card:nth-child(4) { background:linear-gradient(135deg,#e9ddff,#d3c3f6); }
+.stat-card h3 { color:#102746; font-size:15px; margin:8px 0 5px; }
+.stat-card p, .stat-top { color:#314761; }
+.stat-top { font-size:11px; }
+.stat-icon { width:33px; height:33px; font-size:18px; }
+#peta { padding:13px; border:1px solid rgba(38,153,246,.65); border-radius:15px; background:linear-gradient(135deg,rgba(7,42,78,.95),rgba(5,30,58,.96)); box-shadow:0 0 15px rgba(0,126,255,.13); }
+#peta .section-heading { padding:0 3px; }
+#peta .section-heading h2 { color:#f5f8ff; }
+#peta .section-heading p { color:#b4c9df; }
+.map-label { color:#b9dfff; background:rgba(13,80,139,.65); }
+#map { height:clamp(230px,34vh,330px); border:1px solid rgba(70,165,240,.55); border-radius:12px; }
+.map-caption { color:#a8bfd7; }
+.information-panel, .leaderboard-card, #game .information-panel { background:#f9fbff; color:#18314f; border:1px solid #d8e6f4; box-shadow:0 8px 24px rgba(0,0,0,.16); }
+.information-panel h3 { color:#18314f; }
+.section:not(.dashboard-stats):not(#peta) { padding-top:8px; }
+.section[hidden], .welcome-card[hidden] { display:none !important; }
+.main-content > .section:not(.dashboard-stats):not(#peta) { display:none; }
+.main-content > .section[style*="display: block"] { display:block !important; }
+.main-content > .section#peta[style*="display: none"] { display:none !important; }
+.main-content > .dashboard-stats[hidden] { display:none !important; }
+.main-content > .welcome-card[hidden] { display:none !important; }
+/* Dashboard muat satu layar laptop; halaman fitur dapat digulir sendiri. */
+body.dashboard-view .main-content { overflow-y:hidden; }
+body.dashboard-view #map { height:clamp(220px,32vh,300px); }
+body.dashboard-view .map-caption { display:none; }
+body.dashboard-view footer { display:none; }
+@media (max-width:1100px) {
+  .sidebar { width:230px; }
+  .main-content { padding-left:20px; padding-right:20px; }
+  .topbar { margin-left:-20px; margin-right:-20px; }
+}
+@media (max-width:760px) {
+  html,body { height:auto; overflow:auto; }
+  .app { height:auto; min-height:100vh; display:block; overflow:visible; }
+  .sidebar { width:100%; height:auto; max-height:none; padding:15px; }
+  .brand { flex-direction:row; justify-content:flex-start; text-align:left; margin-bottom:14px; }
+  .brand-icon { width:55px; height:50px; min-width:55px; font-size:42px; }
+  .sidebar nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .nav-link { font-size:11px; min-height:42px; }
+  .nav-icon { width:30px; height:30px; flex-basis:30px; font-size:17px; }
+  .sidebar-bottom { margin-top:14px; }
+  .main-content { height:auto; min-height:calc(100vh - 420px); overflow:visible; padding:0 14px 20px; }
+  .topbar { min-height:100px; margin:0 -14px 14px; padding:14px; }
+  .welcome-card { padding:18px; }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #map { height:300px; }
+  body.dashboard-view .main-content { overflow:visible; }
+}
+@media (max-height:760px) and (min-width:761px) {
+  .sidebar { padding-top:12px; padding-bottom:10px; }
+  .brand { margin-bottom:12px; padding-bottom:12px; }
+  .brand-icon { height:48px; font-size:42px; }
+  .brand-text h2 { font-size:22px; }
+  .nav-link { min-height:39px; padding:4px 8px; }
+  .nav-icon { width:30px; height:30px; flex-basis:30px; }
+  .sidebar nav { gap:4px; }
+  .sidebar-bottom { margin-top:10px; padding-top:10px; }
+}
+
+
+/* ==========================================================
+   SIGAP GEO — PENYEMPURNAAN VISUAL SELURUH MENU
+   Tambahan aman: tidak mengubah endpoint atau logika fitur.
+   ========================================================== */
+
+/* Sidebar: logo lebih terbaca dan ikon gunung berasap */
+.brand { gap: 8px !important; padding-top: 13px !important; padding-bottom: 23px !important; }
+.brand-icon {
+  position: relative;
+  width: 96px !important; height: 78px !important;
+  min-width: 96px !important; font-size: 66px !important;
+  filter: drop-shadow(0 7px 9px rgba(0,0,0,.42));
+  animation: sigap-volcano-glow 3.8s ease-in-out infinite;
+}
+.brand-icon::after {
+  content: "☁";
+  position: absolute;
+  top: -10px; left: 49%;
+  color: #eef6ff;
+  font-size: 25px;
+  text-shadow: 0 0 10px rgba(255,255,255,.65);
+  animation: sigap-smoke 2.7s ease-in-out infinite;
+  pointer-events: none;
+}
+.brand-text h2 { font-size: 29px !important; letter-spacing: 1.2px !important; }
+.brand-text small { font-size: 11px !important; line-height: 1.55 !important; }
+@keyframes sigap-smoke {
+  0%,100% { transform: translate(-50%,5px) scale(.82); opacity:.45; }
+  50% { transform: translate(-43%,-7px) scale(1.18); opacity:.95; }
+}
+@keyframes sigap-volcano-glow {
+  0%,100% { filter: drop-shadow(0 5px 6px rgba(0,0,0,.35)); }
+  50% { filter: drop-shadow(0 5px 11px rgba(255,130,55,.42)); }
+}
+
+/* Status sistem dapat diminimalkan tanpa menghilangkan indikator */
+.sidebar-bottom { position:relative; padding-right:34px !important; }
+.status-toggle {
+  position:absolute; right:2px; top:13px;
+  width:25px; height:25px; border:1px solid rgba(226,190,91,.45);
+  border-radius:8px; color:#ffe08a; background:rgba(255,255,255,.08);
+  font-size:18px; line-height:1; cursor:pointer;
+}
+.status-toggle:hover { background:rgba(255,255,255,.18); }
+.sidebar-bottom.status-collapsed { min-height:34px; padding-top:10px !important; }
+.sidebar-bottom.status-collapsed .sidebar-status-copy { display:none; }
+.sidebar-bottom.status-collapsed { padding-right:34px; }
+
+/* Tipografi dan kartu ringkasan dashboard */
+.section-heading h2 { font-size:20px !important; letter-spacing:.1px; }
+.section-heading p { font-size:13px !important; }
+.stat-card { min-height:118px; padding:17px 18px !important; }
+.stat-top { font-size:13px !important; font-weight:700; }
+.stat-card h3 { font-size:19px !important; line-height:1.35; }
+.stat-card p { font-size:13px !important; line-height:1.5; color:#314761 !important; }
+
+/* SIGAP MAGMA LIVE: panel informasi lebih besar dan berkelas */
+#magma .section-heading { margin-bottom:20px; }
+#magma .section-heading h2 { font-size:25px !important; }
+#magma .section-heading p { font-size:14px !important; }
+#magma .information-panel {
+  position:relative; overflow:hidden; align-items:center;
+  min-height:112px; margin:0 0 13px; padding:25px 27px !important;
+  border:1px solid rgba(102,181,244,.42) !important;
+  border-radius:17px !important;
+  color:#f3f8ff !important;
+  background:linear-gradient(115deg,#0b2c50 0%,#123f6b 58%,#0a294a 100%) !important;
+  box-shadow:0 9px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#magma .information-panel::after {
+  content:""; position:absolute; width:190px; height:190px; right:-65px; top:-95px;
+  border:1px solid rgba(116,190,245,.16); border-radius:50%;
+  box-shadow:0 0 0 18px rgba(116,190,245,.035),0 0 0 38px rgba(116,190,245,.025);
+  pointer-events:none;
+}
+#magma .panel-icon {
+  width:60px !important; height:60px !important; flex:0 0 60px;
+  border-radius:16px !important; font-size:29px !important;
+  background:linear-gradient(145deg,#1b6095,#10395f) !important;
+  border:1px solid rgba(160,211,255,.24);
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+}
+#magma .information-panel h3 { color:#fff !important; font-size:19px !important; margin-bottom:9px !important; }
+#magma .information-panel p { color:#d4e6f8 !important; font-size:15px !important; line-height:1.65 !important; }
+#magma .waiting-badge { font-size:12px !important; padding:10px 14px !important; }
+
+/* SIGAP MAP: legenda dan kontrol layer terbaca */
+#peta .leaflet-control-layers {
+  color:#17324f !important; background:rgba(255,255,255,.97) !important;
+  border:1px solid #b7d3ed !important; border-radius:12px !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.2) !important;
+  font-size:13px !important; line-height:1.7 !important;
+}
+#peta .leaflet-control-layers label { color:#17324f !important; font-weight:700; }
+#peta .leaflet-control-layers-selector { accent-color:#087cf0; }
+#peta .sigap-legend {
+  color:#17324f !important; background:rgba(255,255,255,.98) !important;
+  border:1px solid #b7d3ed !important; border-radius:12px !important;
+  box-shadow:0 6px 20px rgba(0,0,0,.22) !important;
+  padding:12px 13px !important; min-width:190px !important;
+  max-width:230px !important; font-size:12px !important;
+  line-height:1.55 !important;
+}
+#peta .sigap-legend strong { color:#102d4d !important; font-size:13px !important; }
+#peta .sigap-legend span { color:#29435e !important; font-size:12px !important; }
+#peta .sigap-legend small { color:#526a82 !important; }
+#peta .leaflet-control-zoom a {
+  color:#15395d !important; font-weight:800 !important;
+}
+
+/* SIGAP ACTION: foto tetap tampak, teks kontras di atas overlay */
+#aksi .section-heading h2 { font-size:25px !important; }
+#aksi .section-heading p { font-size:14px !important; color:#bfd3e8 !important; }
+#aksi .action-grid { gap:19px !important; }
+#aksi .action-card {
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:245px; padding:25px !important;
+  display:flex; flex-direction:column; align-items:flex-start;
+  justify-content:flex-end;
+  border:1px solid rgba(126,190,240,.35) !important;
+  border-radius:18px !important;
+  background-color:#10365d !important;
+  background-size:cover !important; background-position:center !important;
+  box-shadow:0 10px 25px rgba(0,0,0,.2) !important;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+#aksi .action-card::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg,rgba(3,20,40,.10) 0%,rgba(3,20,40,.55) 38%,rgba(3,20,40,.96) 100%);
+}
+#aksi .action-card:hover { transform:translateY(-5px); box-shadow:0 16px 30px rgba(0,0,0,.3) !important; }
+#aksi .action-card > span { font-size:34px !important; margin-bottom:8px; }
+#aksi .action-card h3 { color:#fff !important; font-size:19px !important; margin:5px 0 8px !important; }
+#aksi .action-card p { color:#e1edfa !important; font-size:14px !important; line-height:1.65 !important; }
+#aksi .action-detail-btn {
+  margin-top:14px; padding:11px 15px; border:1px solid rgba(255,255,255,.35);
+  border-radius:10px; color:#fff; background:rgba(20,111,190,.82);
+  font-size:13px; font-weight:700; cursor:pointer; transition:.2s ease;
+}
+#aksi .action-detail-btn:hover { background:#fff; color:#12395f; transform:translateY(-2px); }
+
+/* Popup panduan: selaras dengan tema SIGAP, bukan panel putih polos */
+.panduan-box {
+  color:#eaf3ff !important;
+  background:linear-gradient(145deg,#092746,#103c64) !important;
+  border:1px solid rgba(111,185,242,.42);
+  box-shadow:0 25px 80px rgba(0,0,0,.5) !important;
+}
+.panduan-header { border-bottom-color:rgba(195,220,245,.2) !important; }
+.panduan-header h2 { color:#fff !important; font-size:27px !important; }
+.panduan-header p, .panduan-footer { color:#c2d6eb !important; }
+.panduan-close { color:#fff !important; background:#1c4d78 !important; }
+.panduan-step { border:1px solid rgba(255,255,255,.12); box-shadow:0 5px 14px rgba(0,0,0,.12); }
+.panduan-step h3 { color:#173b62; font-size:17px !important; }
+.panduan-step p { font-size:14px !important; line-height:1.75 !important; }
+.panduan-tip { background:linear-gradient(120deg,#0c3458,#174d78) !important; border:1px solid rgba(126,190,240,.3); }
+.panduan-footer button { background:linear-gradient(135deg,#1687dc,#0759a6) !important; }
+
+/* SIGAP ALERT: kartu peringatan dengan kontras yang kuat */
+#alert .information-panel {
+  align-items:flex-start; padding:25px !important; border-radius:17px !important;
+  color:#eff7ff !important; background:linear-gradient(120deg,#102f50,#0b2745) !important;
+  border:1px solid rgba(99,174,235,.42) !important;
+  box-shadow:0 9px 24px rgba(0,0,0,.2) !important;
+}
+#alert .panel-icon { width:56px !important; height:56px !important; flex:0 0 56px; font-size:27px !important; background:#244c70 !important; }
+#alert h3 { color:#fff !important; font-size:21px !important; }
+#alert p, #alert #geo-alert-list { color:#dceafa !important; font-size:14px !important; line-height:1.7; }
+#alert small { display:block; margin-top:12px; color:#a9c2dc !important; font-size:12px !important; }
+
+/* SIGAP REPORT: ganti panel putih inline menjadi navy premium */
+#laporan .geo-report-banner { border:1px solid rgba(102,181,244,.45); }
+#laporan .information-panel {
+  color:#edf5ff !important;
+  background:linear-gradient(145deg,#0d2d4e,#123c63) !important;
+  border:1px solid rgba(110,180,235,.38) !important;
+  box-shadow:0 9px 24px rgba(0,0,0,.18) !important;
+}
+#laporan .information-panel h2 { color:#fff !important; font-size:22px !important; }
+#laporan .information-panel p { color:#c5d8eb !important; font-size:14px !important; }
+#laporan label { color:#edf5ff !important; font-size:14px !important; font-weight:700; }
+#laporan input:not([type="file"]), #laporan select, #laporan textarea {
+  color:#18314f !important; background:#f7fbff !important;
+  border:1px solid #9bbbd8 !important; font-size:14px !important;
+  min-height:44px;
+}
+#laporan textarea { min-height:120px; }
+#laporan input[type="file"] { color:#d8e8f8 !important; font-size:13px; }
+#laporan #geo-report-form button[type="submit"] {
+  min-height:46px; padding:13px 22px !important;
+  background:linear-gradient(135deg,#1688e5,#0757a5) !important;
+  box-shadow:0 7px 17px rgba(0,0,0,.2);
+  font-size:14px !important;
+}
+#laporan #geo-report-list > div {
+  background:rgba(255,255,255,.97) !important;
+  border-color:#c7d9eb !important;
+}
+#laporan #geo-report-list strong { color:#173653 !important; }
+
+/* SIGAP GAME: jarak dan ukuran panel lebih nyaman */
+#game { padding-top:12px; }
+#game .section-header { margin-bottom:22px; }
+#game .section-header h2 { font-size:26px !important; color:#fff; }
+#game .section-header p { color:#c2d6eb; font-size:14px; }
+#game .game-panel, #game .information-panel {
+  margin-top:14px; margin-bottom:18px;
+  padding:32px !important; border-radius:20px !important;
+}
+#game #game-start, #game #game-play, #game #game-result {
+  margin-top:14px; padding:27px !important; border-radius:17px;
+}
+#game #game-question { font-size:27px !important; line-height:1.55 !important; }
+#game #game-options { gap:16px !important; }
+#game #game-options button { min-height:82px; font-size:16px !important; }
+
+/* Mobile/tablet: tetap rapi dan tidak melebar */
+@media (max-width:900px) {
+  #aksi .action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .brand-icon { width:64px !important; height:58px !important; min-width:64px !important; font-size:48px !important; }
+  .brand-text h2 { font-size:23px !important; }
+  #magma .information-panel { padding:18px !important; }
+  #magma .information-panel h3 { font-size:17px !important; }
+  #magma .information-panel p { font-size:13px !important; }
+  #aksi .action-grid { grid-template-columns:1fr; }
+  #aksi .action-card { min-height:220px; }
+  #laporan .information-panel { padding:16px !important; }
+  #game .game-panel, #game .information-panel { padding:18px !important; }
+  #game #game-question { font-size:21px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon, .brand-icon::after { animation:none !important; }
+  #aksi .action-card { transition:none !important; }
+}
+
+
+
+/* ==========================================================
+   SIGAP GEO — POLISH VISUAL & KONTROL LEGENDA PETA
+   Tambahan di akhir stylesheet agar mengungguli aturan lama.
+   ========================================================== */
+
+/* Sidebar: motif batik emas lebih terlihat, tanpa garis dekoratif di tiap menu */
+.sidebar::before { opacity:.34 !important; }
+.sidebar::after {
+  right:-8px !important; bottom:0 !important;
+  width:178px !important; height:138px !important;
+  opacity:.62 !important;
+}
+.sidebar nav .nav-link::before,
+.sidebar nav .nav-link::after { content:none !important; }
+
+/* Identitas SIGAP GEO lebih jelas */
+.brand-icon {
+  width:100px !important; min-width:100px !important; height:88px !important;
+  font-size:72px !important;
+}
+.brand-text h2 { font-size:31px !important; }
+.brand-text small { font-size:11.5px !important; }
+
+/* Magma Live: lebih lapang, jelas, dan terasa seperti panel data utama */
+#magma { padding-top:4px; }
+#magma .section-heading { align-items:center; margin-bottom:24px !important; }
+#magma .section-heading h2 { font-size:29px !important; }
+#magma .section-heading p { font-size:15px !important; }
+#magma .information-panel {
+  min-height:138px !important;
+  margin-bottom:17px !important;
+  padding:30px 32px !important;
+  border-radius:20px !important;
+}
+#magma .panel-icon { width:68px !important; height:68px !important; flex-basis:68px !important; font-size:32px !important; }
+#magma .information-panel h3 { font-size:21px !important; }
+#magma .information-panel p { font-size:16px !important; }
+
+/* Peta: legenda kiri tidak terpotong dan dapat diminimalkan */
+#peta .leaflet-bottom.leaflet-left { left:8px !important; bottom:8px !important; }
+#peta .sigap-legend {
+  box-sizing:border-box !important;
+  width:min(270px, calc(100vw - 310px)) !important;
+  min-width:205px !important; max-width:270px !important;
+  max-height:280px !important; overflow:auto !important;
+  padding:12px 13px !important;
+  font-size:13px !important; line-height:1.55 !important;
+  z-index:1000 !important;
+}
+#peta .sigap-legend-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  position:sticky; top:-12px; z-index:2;
+  margin:-12px -13px 0; padding:10px 12px;
+  color:#102d4d; background:#f8fbff;
+  border-bottom:1px solid #d6e5f4;
+}
+#peta .sigap-legend-heading strong { color:#102d4d !important; font-size:14px !important; }
+#peta .sigap-legend-toggle {
+  flex:0 0 29px; width:29px; height:29px;
+  border:1px solid #9bbbd8; border-radius:8px;
+  background:#e8f3ff; color:#12395f;
+  font-size:20px; font-weight:800; line-height:1;
+  cursor:pointer;
+}
+#peta .sigap-legend-body { display:block; }
+#peta .sigap-legend.legend-collapsed {
+  width:220px !important; min-width:0 !important;
+  max-height:54px !important; overflow:hidden !important;
+}
+#peta .sigap-legend.legend-collapsed .sigap-legend-body { display:none !important; }
+#peta .sigap-legend span { white-space:normal !important; }
+#peta .sigap-legend small { display:block; line-height:1.5; }
+
+/* Action: isi popup lebih mudah dibaca, tetap memakai warna tematik */
+.panduan-box { background:linear-gradient(145deg,#092746,#103c64) !important; }
+.panduan-step.sebelum,
+.panduan-step.saat,
+.panduan-step.setelah {
+  color:#eff7ff !important;
+  background:linear-gradient(135deg,#17466d,#123654) !important;
+  border:1px solid rgba(160,207,245,.25) !important;
+}
+.panduan-step h3 { color:#fff !important; }
+.panduan-step p { color:#d8e8f8 !important; }
+.panduan-tip { color:#f4f9ff !important; }
+
+/* Alert: area informasi dibuat lebih terstruktur */
+#alert .information-panel { min-height:170px; }
+#alert #geo-alert-list > div,
+#alert #geo-alert-list > p {
+  margin-top:10px; padding:12px 14px;
+  border:1px solid rgba(164,205,240,.22);
+  border-radius:11px; background:rgba(255,255,255,.07);
+}
+#alert #geo-alert-list strong { color:#fff !important; }
+
+/* Report: kartu statistik dan teks lebih besar, konsisten dengan navy */
+#laporan .geo-report-banner { min-height:230px !important; padding:36px !important; }
+#laporan .geo-report-banner h2 { font-size:36px !important; }
+#laporan > div[style*="grid-template-columns:repeat(4"] > div {
+  background:linear-gradient(145deg,#123b62,#0b2b4b) !important;
+  border:1px solid rgba(124,187,235,.35) !important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16) !important;
+}
+#laporan > div[style*="grid-template-columns:repeat(4"] > div div,
+#laporan > div[style*="grid-template-columns:repeat(4"] > div small {
+  color:#d4e5f5 !important; font-size:12px !important;
+}
+#laporan > div[style*="grid-template-columns:repeat(4"] > div h2 {
+  color:#fff !important; font-size:27px !important;
+}
+#laporan .information-panel { padding:24px !important; }
+#laporan .information-panel h2 { font-size:24px !important; }
+#laporan .information-panel p { font-size:14px !important; line-height:1.65 !important; }
+#laporan label { font-size:14px !important; }
+#laporan input:not([type="file"]), #laporan select, #laporan textarea {
+  padding:12px !important; font-size:15px !important;
+}
+
+/* Game: ruang antar elemen dan kontrol lebih lega */
+#game .game-panel, #game .information-panel { gap:22px; }
+#game #game-start, #game #game-play, #game #game-result { margin-bottom:20px; }
+#game #game-options button { padding:20px !important; }
+
+/* Layar kecil: legenda tetap muat di area peta */
+@media (max-width:760px) {
+  #peta .sigap-legend {
+    width:min(245px, calc(100vw - 42px)) !important;
+    min-width:190px !important; max-width:245px !important;
+    max-height:210px !important;
+  }
+  #peta .sigap-legend.legend-collapsed { width:205px !important; }
+  #magma .information-panel { padding:20px !important; min-height:110px !important; }
+  #magma .information-panel p { font-size:14px !important; }
+  #laporan .geo-report-banner { padding:24px !important; }
+  #laporan .geo-report-banner h2 { font-size:29px !important; }
+}
+
+
+/* ===== REVISI DASHBOARD LANJUTAN ===== */
+/* Banner sambutan: foto panorama terlihat jelas tanpa kotak biru */
+.welcome-card {
+  min-height:150px !important;
+  padding:16px 30px 26px !important;
+  margin-top:0 !important;
+  align-items:flex-start !important;
+  background-image:url('/sigap-panorama.png') !important;
+  background-position:center 54% !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-color:transparent !important;
+  border:0 !important;
+  border-radius:12px !important;
+  box-shadow:inset 0 -35px 55px rgba(4,20,38,.28) !important;
+}
+.welcome-card > div:first-child {
+  position:relative; z-index:1;
+  transform:translateY(-5px);
+  max-width:850px;
+}
+.welcome-card .welcome-tag {
+  color:#ffe078 !important;
+  font-size:15px !important;
+  font-weight:900 !important;
+  letter-spacing:2px !important;
+  margin-bottom:10px !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+.welcome-card h2 {
+  color:#fff !important;
+  font-size:30px !important;
+  line-height:1.25 !important;
+  margin-bottom:9px !important;
+  text-shadow:0 2px 9px rgba(0,0,0,.85);
+}
+.welcome-card p:last-child {
+  color:#fff !important;
+  font-size:15px !important;
+  line-height:1.55 !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
+}
+.welcome-card .welcome-icon { display:none !important; }
+
+/* Pojok kanan atas: keterangan sumber data dan status non-resmi */
+.topbar-right { gap:10px !important; }
+.source-disclaimer {
+  display:inline-block;
+  max-width:440px;
+  padding:7px 11px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:9px;
+  background:rgba(5,22,42,.72);
+  color:#f2f7ff;
+  font-size:10px;
+  line-height:1.4;
+  text-align:right;
+  backdrop-filter:blur(7px);
+}
+
+/* Ringkasan dibuat sedikit lebih ringkas; peta diperbesar */
+.dashboard-stats .section-heading { margin-bottom:8px !important; }
+.dashboard-stats .section-heading h2 { font-size:17px !important; }
+.dashboard-stats .section-heading p { font-size:11px !important; }
+.dashboard-stats .stats-grid { gap:11px !important; }
+.dashboard-stats .stat-card { padding:15px 16px !important; }
+.dashboard-stats .stat-card h3 { font-size:16px !important; margin:13px 0 6px !important; }
+.dashboard-stats .stat-card p { font-size:10px !important; line-height:1.45 !important; }
+#peta #map { height:clamp(390px,48vh,560px) !important; }
+
+@media (max-width:900px) {
+  .source-disclaimer { max-width:290px; font-size:9px; }
+  .welcome-card h2 { font-size:25px !important; }
+  .welcome-card .welcome-tag { font-size:13px !important; }
+}
+@media (max-width:650px) {
+  .topbar-right { flex-wrap:wrap; justify-content:flex-end; }
+  .source-disclaimer { order:5; width:100%; max-width:none; text-align:left; }
+  .welcome-card { min-height:155px !important; padding:15px 17px 22px !important; }
+  .welcome-card h2 { font-size:22px !important; }
+  .welcome-card .welcome-tag { font-size:12px !important; letter-spacing:1.3px !important; }
+  .welcome-card p:last-child { font-size:13px !important; }
+  #peta #map { height:380px !important; }
+}
+
+
+/* =====================================================
+   SIGAP-GEO — PENYEMPURNAAN VISUAL TERPADU
+   Tambahan aman: tidak mengubah ID atau logika JavaScript.
+===================================================== */
+
+/* Dashboard: panorama lebih jernih dan teks sambutan lebih tegas */
+.welcome-card {
+  position:relative !important;
+  isolation:isolate !important;
+  min-height:160px !important;
+  padding:14px 30px 25px !important;
+  background-image:url('/sigap-panorama.png') !important;
+  background-position:center 53% !important;
+  background-size:cover !important;
+  border:1px solid rgba(153,205,245,.38) !important;
+  box-shadow:inset 0 0 0 1000px rgba(4,23,43,.10), 0 8px 22px rgba(0,0,0,.16) !important;
+}
+.welcome-card > div:first-child { transform:translateY(-9px) !important; }
+.welcome-card .welcome-tag {
+  color:#ffe58a !important;
+  font-size:17px !important;
+  font-weight:900 !important;
+  letter-spacing:2.1px !important;
+  margin-bottom:11px !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+.welcome-card h2 {
+  color:#fff !important;
+  font-size:32px !important;
+  line-height:1.24 !important;
+  font-weight:850 !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.95) !important;
+}
+.welcome-card p:last-child {
+  color:#fff !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+
+/* Dashboard: ringkasan kompak, peta tetap nyaman dilihat */
+.dashboard-stats .section-heading h2 { font-size:16px !important; }
+.dashboard-stats .section-heading p { font-size:10px !important; }
+.dashboard-stats .stat-card { min-height:105px !important; padding:13px 15px !important; }
+.dashboard-stats .stat-top { font-size:11px !important; }
+.dashboard-stats .stat-card h3 { font-size:15px !important; margin:10px 0 5px !important; }
+.dashboard-stats .stat-card p { font-size:10px !important; }
+body.dashboard-view #peta #map { height:clamp(340px,43vh,500px) !important; }
+
+/* Sigap Magma Live: panel data lebih premium, kontras dan lapang */
+#magma { padding:18px !important; border:1px solid rgba(91,173,239,.42) !important; border-radius:20px !important; background:linear-gradient(145deg,#071d35,#0b3155 58%,#092744) !important; box-shadow:0 14px 32px rgba(0,0,0,.20) !important; }
+#magma .section-heading { padding:5px 5px 12px !important; }
+#magma .section-heading h2 { color:#fff !important; font-size:30px !important; font-weight:850 !important; }
+#magma .section-heading p { color:#c5d9ed !important; font-size:15px !important; }
+#magma .waiting-badge { color:#fff3c4 !important; background:rgba(207,145,35,.20) !important; border:1px solid rgba(255,207,104,.45) !important; font-size:12px !important; font-weight:800 !important; }
+#magma .information-panel {
+  display:flex !important; align-items:center !important; gap:22px !important;
+  min-height:145px !important; margin:0 0 16px !important; padding:28px 30px !important;
+  border:1px solid rgba(123,190,242,.38) !important; border-radius:18px !important;
+  color:#f5f9ff !important;
+  background:linear-gradient(112deg,rgba(19,73,116,.96),rgba(10,43,75,.98)) !important;
+  box-shadow:0 10px 23px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#magma .panel-icon { width:70px !important; height:70px !important; flex:0 0 70px !important; border-radius:18px !important; color:#fff !important; background:linear-gradient(145deg,#237db7,#15517f) !important; font-size:34px !important; box-shadow:0 6px 16px rgba(0,0,0,.18) !important; }
+#magma .information-panel h3 { color:#fff !important; font-size:21px !important; font-weight:800 !important; margin-bottom:10px !important; }
+#magma .information-panel p { color:#dcecff !important; font-size:16px !important; line-height:1.75 !important; }
+
+/* Sigap Map: peta besar hampir memenuhi seluruh area konten */
+body:not(.dashboard-view) #peta { width:100% !important; padding:18px !important; }
+body:not(.dashboard-view) #peta #map {
+  width:100% !important;
+  height:clamp(590px,76vh,900px) !important;
+  min-height:590px !important;
+  border-radius:15px !important;
+}
+body:not(.dashboard-view) #peta .section-heading h2 { font-size:26px !important; }
+body:not(.dashboard-view) #peta .section-heading p { font-size:14px !important; }
+
+/* Sigap Report: teks deskripsi, label, kartu dan riwayat dibuat terbaca */
+#laporan { color:#edf5ff !important; }
+#laporan .geo-report-banner h2 { color:#fff !important; font-weight:850 !important; }
+#laporan .geo-report-banner p, #laporan .geo-report-banner span { color:#f0f6ff !important; }
+#laporan .information-panel { color:#f1f7ff !important; }
+#laporan .information-panel h2, #laporan .information-panel h3 { color:#fff !important; font-weight:800 !important; }
+#laporan .information-panel p { color:#d7e6f5 !important; }
+#laporan .information-panel label { color:#fff !important; font-weight:800 !important; font-size:15px !important; }
+#laporan .information-panel input::placeholder, #laporan .information-panel textarea::placeholder { color:#6c7f93 !important; opacity:1 !important; }
+#laporan .information-panel input, #laporan .information-panel select, #laporan .information-panel textarea { color:#173653 !important; font-weight:600 !important; }
+#laporan #geo-report-list { color:#173653 !important; }
+#laporan #geo-report-list > div, #laporan #geo-report-list article { color:#173653 !important; background:#f7fbff !important; }
+#laporan #geo-report-list p, #laporan #geo-report-list span, #laporan #geo-report-list small { color:#405a73 !important; }
+#laporan > div[style*="grid-template-columns:repeat(4"] > div div { color:#eaf4ff !important; font-weight:700 !important; }
+#laporan > div[style*="grid-template-columns:repeat(4"] > div h2 { color:#fff !important; font-weight:900 !important; }
+
+/* History: heading, deskripsi, kartu dan riwayat punya kontras yang kuat */
+#history .section-heading h2 { color:#fff !important; font-size:27px !important; font-weight:850 !important; }
+#history .section-heading p { color:#d2e2f2 !important; font-size:14px !important; font-weight:600 !important; }
+#history h2, #history h3 { font-weight:850 !important; }
+#history article h3 { color:#173653 !important; font-size:17px !important; }
+#history article p { color:#405a73 !important; font-size:13px !important; font-weight:600 !important; }
+#history .information-panel { color:#173653 !important; }
+#history .information-panel h3 { color:#173653 !important; }
+#history .information-panel p { color:#405a73 !important; font-weight:600 !important; }
+#history #history-list { color:#173653 !important; font-size:14px !important; font-weight:600 !important; }
+#history #history-list p, #history #history-list span, #history #history-list small { color:#405a73 !important; }
+
+/* Game: instruksi dan kuis jelas; panel interaktif tetap kontras */
+#game .section-header h2 { color:#fff !important; font-size:28px !important; font-weight:900 !important; }
+#game .section-header p { color:#d7e6f5 !important; font-size:15px !important; font-weight:600 !important; }
+#game .game-panel { color:#173653 !important; }
+#game .game-panel h3, #game .game-panel strong { color:#173653 !important; font-weight:850 !important; }
+#game .game-panel p, #game .game-panel label { color:#294761 !important; font-weight:600 !important; }
+#game #game-question { color:#173653 !important; font-size:25px !important; font-weight:800 !important; }
+#game #game-progress, #game #game-score { color:#174d7c !important; font-weight:850 !important; }
+#game #game-options button { color:#173653 !important; font-weight:750 !important; }
+
+/* Peringkat: teks tabel dan status lebih jelas */
+#leaderboard .leaderboard-card { color:#173653 !important; }
+#leaderboard .leaderboard-heading h2 { color:#173653 !important; font-size:26px !important; font-weight:900 !important; }
+#leaderboard .leaderboard-heading p { color:#405a73 !important; font-size:14px !important; font-weight:650 !important; }
+#leaderboard .leaderboard-table th { color:#12395f !important; font-size:14px !important; font-weight:900 !important; }
+#leaderboard .leaderboard-table td { color:#243f59 !important; font-size:14px !important; font-weight:750 !important; }
+#leaderboard #leaderboard-status { color:#405a73 !important; font-weight:650 !important; }
+
+@media (max-width:760px) {
+  .welcome-card { min-height:150px !important; padding:14px 18px 22px !important; }
+  .welcome-card .welcome-tag { font-size:13px !important; letter-spacing:1.3px !important; }
+  .welcome-card h2 { font-size:23px !important; }
+  .welcome-card p:last-child { font-size:13px !important; }
+  #magma { padding:12px !important; }
+  #magma .information-panel { padding:18px !important; min-height:110px !important; gap:14px !important; }
+  #magma .panel-icon { width:52px !important; height:52px !important; flex-basis:52px !important; font-size:25px !important; }
+  #magma .information-panel h3 { font-size:17px !important; }
+  #magma .information-panel p { font-size:14px !important; }
+  body:not(.dashboard-view) #peta #map { height:70vh !important; min-height:440px !important; }
+}
+
+/* ===== SENTUHAN AKHIR DASHBOARD: SATU PANORAMA, LEBIH JELAS ===== */
+/* Hilangkan panorama di bar paling atas agar foto tidak terlihat bertumpuk. */
+.topbar {
+  min-height:62px !important;
+  height:62px !important;
+  margin:0 -28px 10px !important;
+  padding:10px 30px !important;
+  align-items:center !important;
+  background:#061d38 !important;
+  border-bottom:1px solid rgba(104,185,245,.22) !important;
+  box-shadow:none !important;
+}
+.topbar::after { display:none !important; }
+.topbar-right { align-items:center !important; }
+
+/* Gunakan satu foto panorama besar di banner sambutan.
+   Posisi gambar sedikit lebih rendah agar gunung dan garis pantai terlihat. */
+.welcome-card {
+  min-height:218px !important;
+  height:218px !important;
+  margin:0 0 16px !important;
+  padding:22px 34px 28px !important;
+  display:flex !important;
+  align-items:flex-start !important;
+  background-color:#0b2945 !important;
+  background-image:
+    linear-gradient(90deg,rgba(2,18,35,.34) 0%,rgba(2,18,35,.13) 48%,rgba(2,18,35,.04) 100%),
+    url('/sigap-panorama.png') !important;
+  background-size:cover !important;
+  background-position:center 66% !important;
+  background-repeat:no-repeat !important;
+  border:1px solid rgba(157,207,245,.35) !important;
+  border-radius:13px !important;
+  box-shadow:inset 0 -25px 40px rgba(2,18,35,.18),0 8px 20px rgba(0,0,0,.15) !important;
+}
+.welcome-card > div:first-child {
+  max-width:1050px !important;
+  transform:translateY(-2px) !important;
+}
+.welcome-card .welcome-tag {
+  color:#ffe58a !important;
+  font-size:21px !important;
+  line-height:1.3 !important;
+  font-weight:950 !important;
+  letter-spacing:2.4px !important;
+  margin:0 0 12px !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+.welcome-card h2 {
+  color:#fff !important;
+  font-size:40px !important;
+  line-height:1.18 !important;
+  font-weight:900 !important;
+  margin:0 0 10px !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.95) !important;
+}
+.welcome-card p:last-child {
+  color:#fff !important;
+  font-size:18px !important;
+  line-height:1.5 !important;
+  font-weight:700 !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+.welcome-card .welcome-icon { display:none !important; }
+
+/* Peta Dashboard dibuat sedikit lebih ringkas dan seimbang dengan layar. */
+body.dashboard-view #peta #map {
+  height:clamp(285px,37vh,410px) !important;
+  min-height:285px !important;
+}
+body.dashboard-view #peta { padding:12px !important; }
+body.dashboard-view #peta .section-heading { margin-bottom:9px !important; }
+
+@media (max-width:900px) {
+  .welcome-card { min-height:195px !important; height:195px !important; padding:19px 24px !important; }
+  .welcome-card .welcome-tag { font-size:18px !important; }
+  .welcome-card h2 { font-size:32px !important; }
+  .welcome-card p:last-child { font-size:16px !important; }
+  body.dashboard-view #peta #map { height:clamp(280px,40vh,380px) !important; }
+}
+@media (max-width:650px) {
+  .topbar { min-height:58px !important; height:auto !important; margin:0 -14px 10px !important; padding:9px 14px !important; }
+  .welcome-card { min-height:190px !important; height:auto !important; padding:17px 18px 22px !important; background-position:center 64% !important; }
+  .welcome-card .welcome-tag { font-size:15px !important; letter-spacing:1.5px !important; }
+  .welcome-card h2 { font-size:27px !important; }
+  .welcome-card p:last-child { font-size:14px !important; }
+  body.dashboard-view #peta #map { height:320px !important; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #18243a;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 255px;
+    background: #101e35;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+    padding: 0 8px;
+}
+
+.brand-icon {
+    font-size: 32px;
+}
+
+.brand h2 {
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    color: #9eacc2;
+    font-size: 11px;
+}
+
+.menu-label {
+    color: #8292aa;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #b8c4d7;
+    padding: 14px 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #263c5d;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 8px 0;
+    color: #9eacc2;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #35c98b;
+}
+
+/* KONTEN */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 42px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #5373a1;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    margin-bottom: 9px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #78869a;
+    font-size: 13px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.live-badge {
+    color: #17845d;
+    background: #dcf7eb;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.profile {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #203c62;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* WELCOME */
+.welcome-card {
+    background: linear-gradient(115deg, #18385f, #285b89);
+    border-radius: 15px;
+    color: white;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.welcome-tag {
+    color: #b6d6f5;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.welcome-card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.welcome-card p:last-child {
+    color: #d5e4f3;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    opacity: 0.9;
+}
+
+/* SECTION */
+.section {
+    margin-bottom: 32px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #8793a5;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e9edf3;
+    padding: 19px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20, 40, 70, 0.03);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #66758a;
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+}
+
+.orange { background: #fff0df; }
+.blue { background: #e5f0ff; }
+.green { background: #e0f7ed; }
+.purple { background: #f0eaff; }
+
+.stat-card h3 {
+    font-size: 17px;
+    margin: 17px 0 7px;
+}
+
+.stat-card p {
+    color: #96a0ae;
+    font-size: 11px;
+}
+
+/* PETA */
+.map-label {
+    color: #426b9e;
+    background: #e7f0fc;
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#map {
+    width: 100%;
+    height: 390px;
+    border-radius: 13px;
+    border: 1px solid #e1e7ef;
+    z-index: 1;
+}
+
+.map-caption {
+    font-size: 11px;
+    color: #8995a5;
+    margin-top: 9px;
+}
+
+/* MAGMA */
+.waiting-badge {
+    background: #fff2dc;
+    color: #a96c18;
+    border-radius: 20px;
+    padding: 8px 11px;
+    font-size: 10px;
+}
+
+.information-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: white;
+    border: 1px solid #e9edf3;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.panel-icon {
+    width: 43px;
+    height: 43px;
+    background: #eaf1fb;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.information-panel h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.information-panel p {
+    font-size: 12px;
+    color: #78869a;
+    line-height: 1.7;
+}
+
+/* GEO ACTION */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.action-card {
+    background: white;
+    border: 1px solid #e9edf3;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.action-card span {
+    font-size: 27px;
+}
+
+.action-card h3 {
+    font-size: 14px;
+    margin: 14px 0 9px;
+}
+
+.action-card p {
+    font-size: 12px;
+    color: #78869a;
+    line-height: 1.7;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+footer {
+    border-top: 1px solid #e4e9f0;
+    padding: 20px 0;
+    color: #8b96a6;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-card h2 {
+        font-size: 19px;
+    }
+
+    .welcome-icon {
+        font-size: 40px;
+    }
+
+    .stats-grid,
+    .action-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 300px;
+    }
+}
+
+/* Memperkuat identitas SIGAP GEO */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 8px 24px;
+}
+
+.brand-icon {
+    font-size: 48px;
+    min-width: 58px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+}
+
+.brand-text h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 7px;
+    color: #ffffff;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #c5d5e8;
+}
+
+/* IKON GUNUNG API SIGAP GEO */
+.gunung-marker {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #16a34a;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.gunung-emoji {
+    font-size: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.gunung-marker.level-1 {
+    border-color: #16a34a;
+}
+
+.gunung-marker.level-2 {
+    border-color: #eab308;
+    animation: denyut-kuning 1.5s infinite;
+}
+
+.gunung-marker.level-3 {
+    border-color: #f97316;
+    animation: denyut-oranye 1s infinite;
+}
+
+.gunung-marker.level-4 {
+    border-color: #dc2626;
+    background: #fee2e2;
+    animation: denyut-merah .8s infinite;
+}
+
+.lava-flow {
+    position: absolute;
+    z-index: 1;
+    width: 8px;
+    height: 17px;
+    top: 20px;
+    left: 17px;
+    border-radius: 50%;
+    background: linear-gradient(#facc15, #f97316, #dc2626);
+    box-shadow: 0 0 9px #f97316;
+    animation: lava-turun .9s infinite alternate;
+}
+
+@keyframes denyut-kuning {
+    50% { box-shadow: 0 0 12px #eab308; }
+}
+
+@keyframes denyut-oranye {
+    50% { box-shadow: 0 0 17px #f97316; }
+}
+
+@keyframes denyut-merah {
+    50% {
+        box-shadow: 0 0 20px 7px rgba(220,38,38,.7);
+    }
+}
+
+@keyframes lava-turun {
+    from { transform: translateY(-3px) scaleY(.8); }
+    to { transform: translateY(5px) scaleY(1.3); }
+}
+
+/* GUNUNG API ANIMASI SIGAP GEO */
+.volcano-art {
+    position: relative;
+    width: 54px;
+    height: 58px;
+}
+
+.volcano-cone {
+    position: absolute;
+    bottom: 3px;
+    left: 5px;
+    width: 44px;
+    height: 37px;
+    background: linear-gradient(135deg, #65a30d, #365314);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+.volcano-crater {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 21px;
+    width: 13px;
+    height: 6px;
+    border-radius: 50%;
+    background: #292524;
+}
+
+.volcano-smoke {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 14px;
+    height: 15px;
+    background: #9ca3af;
+    border-radius: 50%;
+    opacity: .7;
+    animation: asap-naik 2s infinite ease-in-out;
+}
+
+.level-2 .volcano-cone {
+    background: linear-gradient(135deg, #facc15, #a16207);
+}
+
+.level-3 .volcano-cone {
+    background: linear-gradient(135deg, #fb923c, #9a3412);
+}
+
+.level-3 .volcano-crater,
+.level-4 .volcano-crater {
+    background: #ef4444;
+    box-shadow: 0 0 10px #f97316;
+}
+
+.level-4 .volcano-cone {
+    background: linear-gradient(135deg, #ef4444, #7f1d1d);
+}
+
+.level-4 .volcano-smoke {
+    background: #57534e;
+    animation: asap-naik 1s infinite ease-in-out;
+}
+
+.lava-stream {
+    position: absolute;
+    z-index: 4;
+    top: 21px;
+    width: 5px;
+    height: 23px;
+    border-radius: 8px;
+    background: linear-gradient(#fef08a, #f97316, #dc2626);
+    box-shadow: 0 0 8px #f97316;
+    transform-origin: top;
+    animation: lava-alir .8s infinite alternate;
+}
+
+.lava-stream.left {
+    left: 12px;
+    transform: rotate(25deg);
+}
+
+.lava-stream.right {
+    right: 12px;
+    transform: rotate(-25deg);
+    animation-delay: .4s;
+}
+
+.lava-spurt {
+    position: absolute;
+    z-index: 5;
+    top: 4px;
+    left: 25px;
+    width: 5px;
+    height: 17px;
+    border-radius: 50%;
+    background: #f97316;
+    box-shadow: 0 0 12px #ef4444;
+    animation: sembur-lava .7s infinite alternate;
+}
+
+.lava-particle {
+    position: absolute;
+    z-index: 6;
+    top: 8px;
+    left: 25px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #facc15;
+    box-shadow: 0 0 7px #f97316;
+    animation: percikan-lava 1s infinite;
+}
+
+.lava-particle.p2 {
+    animation-delay: .3s;
+}
+
+.lava-particle.p3 {
+    animation-delay: .6s;
+}
+
+@keyframes asap-naik {
+    0%, 100% { transform: translateY(2px) scale(.9); opacity: .5; }
+    50% { transform: translateY(-5px) scale(1.2); opacity: .9; }
+}
+
+@keyframes lava-alir {
+    from { height: 17px; opacity: .7; }
+    to { height: 28px; opacity: 1; }
+}
+
+@keyframes sembur-lava {
+    from { transform: translateY(5px) scaleY(.7); }
+    to { transform: translateY(-5px) scaleY(1.4); }
+}
+
+@keyframes percikan-lava {
+    from { transform: translateY(5px) translateX(0); opacity: 1; }
+    to { transform: translateY(-17px) translateX(9px); opacity: 0; }
+}
+
+/* ANIMASI LETUSAN GUNUNG SIGAP GEO */
+
+.volcano-art {
+    overflow: visible;
+}
+
+.volcano-smoke {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: asap-volcano 2s ease-in-out infinite alternate;
+}
+
+.level-4 .lava-eruption {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: semburan-volcano .45s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 5px #f97316);
+}
+
+.level-4 .lava-stream {
+    stroke: #facc15;
+    stroke-width: 1;
+    animation: aliran-lava .7s ease-in-out infinite alternate;
+}
+
+.level-4 .lava-right {
+    animation-delay: .35s;
+}
+
+.lava-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: percikan-volcano .8s ease-out infinite;
+}
+
+.spark-two {
+    animation-delay: .25s;
+}
+
+.spark-three {
+    animation-delay: .5s;
+}
+
+@keyframes asap-volcano {
+    from {
+        transform: translateY(3px) scale(.85);
+        opacity: .5;
+    }
+    to {
+        transform: translateY(-7px) scale(1.15);
+        opacity: .9;
+    }
+}
+
+@keyframes semburan-volcano {
+    from {
+        transform: scaleY(.7);
+    }
+    to {
+        transform: scaleY(1.25) translateY(-3px);
+    }
+}
+
+@keyframes aliran-lava {
+    from {
+        opacity: .65;
+        filter: brightness(.9);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes percikan-volcano {
+    0% {
+        transform: translateY(5px) scale(.5);
+        opacity: 0;
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-15px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ANIMASI LETUSAN GUNUNG SIGAP GEO */
+
+.volcano-art {
+    overflow: visible;
+}
+
+.volcano-smoke {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: asap-volcano 2s ease-in-out infinite alternate;
+}
+
+.level-4 .lava-eruption {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: semburan-volcano .45s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 5px #f97316);
+}
+
+.level-4 .lava-stream {
+    stroke: #facc15;
+    stroke-width: 1;
+    animation: aliran-lava .7s ease-in-out infinite alternate;
+}
+
+.level-4 .lava-right {
+    animation-delay: .35s;
+}
+
+.lava-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: percikan-volcano .8s ease-out infinite;
+}
+
+.spark-two {
+    animation-delay: .25s;
+}
+
+.spark-three {
+    animation-delay: .5s;
+}
+
+@keyframes asap-volcano {
+    from {
+        transform: translateY(3px) scale(.85);
+        opacity: .5;
+    }
+    to {
+        transform: translateY(-7px) scale(1.15);
+        opacity: .9;
+    }
+}
+
+@keyframes semburan-volcano {
+    from {
+        transform: scaleY(.7);
+    }
+    to {
+        transform: scaleY(1.25) translateY(-3px);
+    }
+}
+
+@keyframes aliran-lava {
+    from {
+        opacity: .65;
+        filter: brightness(.9);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes percikan-volcano {
+    0% {
+        transform: translateY(5px) scale(.5);
+        opacity: 0;
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-15px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ===== GEO GAME MODERN DESIGN ===== */
+
+#game {
+  position: relative;
+}
+
+#game .information-panel {
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff, #edf5ff);
+  border: 1px solid #d8e5f3;
+  box-shadow: 0 8px 24px rgba(20, 55, 90, 0.08);
+}
+
+#game .information-panel h3 {
+  font-size: 23px;
+  color: #173b62;
+  margin-bottom: 18px;
+}
+
+#game-progress {
+  font-size: 19px;
+  font-weight: 700;
+  color: #245b91;
+  margin: 18px 0;
+}
+
+#game-timer {
+  font-size: 27px;
+  font-weight: 800;
+  color: #d97706;
+}
+
+#game-play #game-question {
+  font-size: 25px;
+  line-height: 1.5;
+  color: #173b62;
+  margin: 18px 0 24px;
+}
+
+/* Pilihan jawaban */
+#game-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#game-options button {
+  padding: 18px;
+  min-height: 75px;
+  border: 2px solid #d7e5f3;
+  border-radius: 14px;
+  background: white;
+  color: #173b62;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#game-options button:hover:not(:disabled) {
+  background: #e6f2ff;
+  border-color: #347dbb;
+  transform: translateY(-2px);
+}
+
+#game-feedback {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+#game-score {
+  font-size: 19px;
+  font-weight: 700;
+  color: #173b62;
+  margin-top: 16px;
+}
+
+#game-player {
+  padding: 13px;
+  border: 2px solid #cbdced;
+  border-radius: 10px;
+  font-size: 17px;
+  width: min(100%, 320px);
+}
+
+#game button {
+  border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+  #game-options {
+    grid-template-columns: 1fr;
+  }
+
+  #game-play #game-question {
+    font-size: 21px;
+  }
+}
+
+/* Tombol Geo Game lebih menarik */
+#game-start button,
+#game-next,
+#game-result button {
+  display: inline-block;
+  padding: 16px 30px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #1769aa, #08a6a6);
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(23, 105, 170, 0.25);
+  transition: 0.2s ease;
+}
+
+#game-start button:hover,
+#game-next:hover,
+#game-result button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(23, 105, 170, 0.3);
+}
+
+#game-next {
+  background: linear-gradient(135deg, #159957, #38b66b);
+  font-size: 19px;
+  padding: 17px 34px;
+}
+/* =================================
+   GEO GAME - MODERN DESIGN
+================================= */
+
+.game-panel {
+    background: linear-gradient(135deg, #ffffff, #e8f4ff);
+    border: 1px solid #d6e5f5;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 12px 35px rgba(30, 70, 120, 0.10);
+    max-width: 100%;
+}
+
+.game-panel h3 {
+    color: #173d68;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+#game-start {
+    padding: 25px;
+    background: linear-gradient(120deg, #e6f3ff, #e5fbf5);
+    border-radius: 18px;
+}
+
+#game-player {
+    width: 100%;
+    max-width: 420px;
+    padding: 15px;
+    border: 2px solid #c9dceb;
+    border-radius: 12px;
+    font-size: 17px;
+    margin: 12px 0 20px;
+}
+
+#game-play {
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+}
+
+#game-progress {
+    font-size: 19px;
+    font-weight: 800;
+    color: #2374b8;
+}
+
+#game-timer {
+    display: inline-block;
+    background: #fff0d9;
+    color: #d97706;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+#game-question {
+    font-size: 25px;
+    line-height: 1.5;
+    color: #173d68;
+    margin: 28px 0;
+}
+
+#game-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#game-options button {
+    min-height: 82px;
+    padding: 18px;
+    border: 2px solid #d5e3f0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ffffff, #eff7ff);
+    color: #244665;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#game-options button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #d9efff, #d9fff3);
+    border-color: #2999c5;
+    transform: translateY(-3px);
+}
+
+#game-options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+#game-feedback {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 22px;
+}
+
+#game-score {
+    font-size: 22px;
+    font-weight: 900;
+    color: #147b64;
+    margin-top: 20px;
+}
+
+#game-next,
+#game-start button,
+#game-result button {
+    padding: 16px 28px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #1677c8, #08a99b);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(20, 120, 170, 0.2);
+}
+
+#game-next:hover,
+#game-start button:hover,
+#game-result button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+#game-result {
+    padding: 30px;
+    background: linear-gradient(135deg, #e2f5ff, #e3fff1);
+    border-radius: 18px;
+}
+
+#game-result h3 {
+    font-size: 28px;
+}
+
+@media (max-width: 700px) {
+    .game-panel {
+        padding: 16px;
+    }
+
+    #game-options {
+        grid-template-columns: 1fr;
+    }
+
+    #game-question {
+        font-size: 21px;
+    }
+}
+
+
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 38px;
+    letter-spacing: 15px;
+    background: linear-gradient(120deg, #8bd5ff, #c9f3df, #e5f5ff);
+}
+
+/* Suasana gunung berapi */
+#game.scene-gunung .information-panel::before {
+    content: "🌋 🏔️ ☁️ 🌲 🏔️";
+    background: linear-gradient(120deg, #ffcf9e, #f4e1c5, #b9d9ee);
+}
+
+/* Suasana pantai dan tsunami */
+#game.scene-pantai .information-panel::before {
+    content: "🌊 🏝️ 🥥 ☀️ 🚩";
+    background: linear-gradient(120deg, #80d9ff, #b4f0f5, #fff0b5);
+}
+
+/* Suasana hujan dan banjir */
+#game.scene-hujan .information-panel::before {
+    content: "🌧️ ☁️ ⛈️ 🌧️ 💧";
+    background: linear-gradient(120deg, #9eaccb, #c8d8ed, #dce8f4);
+}
+
+/* Suasana pendakian dan tas siaga */
+#game.scene-hiking .information-panel::before {
+    content: "🥾 🎒 🏕️ 🏔️ 🌲";
+    background: linear-gradient(120deg, #b4e4b7, #d8edbd, #c2e5f5);
+}
+
+/* ILUSTRASI LATAR GEO GAME */
+.game-scene {
+    min-height: 480px;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    background-image: url("/public/geo-game-illustration.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+    position: relative;
+}
+
+/* GEO GAME - SATU LATAR PEMANDANGAN */
+
+#game .game-panel {
+    background: linear-gradient(135deg, #edf7ff, #effbf4);
+    border: 1px solid #d6e5f5;
+    border-radius: 22px;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(380px, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.game-scene {
+    min-height: 520px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background-image: url("/geo-game-illustration.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+}
+
+.game-scene > * {
+    display: none;
+}
+
+/* Ikon petualangan di dalam pemandangan */
+.game-scene-icons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.65);
+    font-size: 32px;
+}
+
+/* Tulisan di pemandangan */
+.game-scene-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #123b55;
+    text-shadow: 0 2px 5px rgba(255,255,255,0.8);
+}
+
+.game-scene-description {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Area kuis */
+.game-layout > div:last-child {
+    min-width: 0;
+}
+
+#game-question {
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+#game-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 800px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .game-scene {
+        min-height: 300px;
+    }
+}
+
+/* GEO GAME - ILUSTRASI UTAMA */
+#game .information-panel::before {
+    display: none !important;
+}
+
+
+
+#game .game-scene {
+    min-height: 400px;
+    height: 420px;
+    background-color: #eaf6ff;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+
+/* Hilangkan ikon dan tulisan dekorasi lama */
+#game .game-scene-icons,
+#game .game-scene-title,
+#game .game-scene-description {
+    display: none !important;
+}
+/* PERBAIKAN TAMPILAN KUIS SIGAP-GEO */
+
+#game-play {
+    display: block;
+    width: 100%;
+}
+
+#game-question {
+    display: block !important;
+    visibility: visible !important;
+    font-size: 24px;
+    color: #173b62;
+    margin: 20px 0;
+}
+
+#game-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#game-options button {
+    display: block !important;
+    visibility: visible !important;
+    min-height: 65px;
+    padding: 16px;
+}
+
+#game-next {
+    display: none;
+    margin-top: 20px;
+}
+
+#game-feedback,
+#game-score,
+#game-progress {
+    display: block !important;
+}
+
+@media (max-width: 650px) {
+    #game-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LEADERBOARD SIGAP-GEO */
+.leaderboard-card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px rgba(20, 70, 120, 0.08);
+}
+
+.leaderboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.leaderboard-heading h2 {
+    color: #173b62;
+    margin: 0 0 8px;
+}
+
+.leaderboard-heading p {
+    color: #718096;
+    margin: 0;
+}
+
+#leaderboard-date {
+    background: #eaf5ff;
+    color: #1677b8;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.leaderboard-table-wrap {
+    overflow-x: auto;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    background: #edf7ff;
+    color: #173b62;
+    padding: 16px;
+}
+
+.leaderboard-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e5edf5;
+    color: #344b62;
+    font-weight: 600;
+}
+
+.leaderboard-table tbody tr:hover {
+    background: #f4fbff;
+}
+
+.leaderboard-table tbody tr:nth-child(1) td:first-child {
+    color: #d99b06;
+}
+
+#leaderboard-status {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+    .leaderboard-card {
+        padding: 16px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   SIGAP-GEO ACTION - PREMIUM DESIGN
+===================================== */
+
+#aksi .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#aksi .action-card {
+    position: relative;
+    min-height: 250px;
+    padding: 25px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 25px rgba(20, 40, 70, .15);
+    transition: transform .35s ease, box-shadow .35s ease;
+    isolation: isolate;
+}
+
+#aksi .action-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 20, 35, .05),
+        rgba(10, 20, 35, .85)
+    );
+}
+
+#aksi .action-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(20, 40, 70, .25);
+}
+
+#aksi .action-card span {
+    font-size: 35px;
+    margin-bottom: auto;
+}
+
+#aksi .action-card h3 {
+    color: white;
+    font-size: 19px;
+    margin: 20px 0 8px;
+}
+
+#aksi .action-card p {
+    color: #f1f5f9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#aksi .action-card details {
+    margin-top: 10px;
+    color: white;
+}
+
+#aksi .action-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 10px;
+    width: fit-content;
+}
+
+#aksi .action-card details ul {
+    background: rgba(10, 25, 40, .8);
+    border-radius: 12px;
+    padding: 15px 15px 15px 30px;
+    margin-top: 12px;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    #aksi .action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #aksi .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== GEO ACTION POPUP ===== */
+
+#aksi .action-detail-btn {
+    width: fit-content;
+    margin-top: 10px;
+    padding: 12px 17px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 11px;
+    background: rgba(255,255,255,.2);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#aksi .action-detail-btn:hover {
+    background: white;
+    color: #173b62;
+    transform: translateY(-3px);
+}
+
+.panduan-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 18, 35, .78);
+    backdrop-filter: blur(7px);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.panduan-modal.aktif {
+    display: flex;
+}
+
+.panduan-box {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    animation: popupMasuk .3s ease;
+}
+
+@keyframes popupMasuk {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.panduan-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    border: none;
+    background: #edf2f7;
+    color: #173b62;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.panduan-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 45px 22px 0;
+    border-bottom: 1px solid #e5edf5;
+}
+
+.panduan-header > span {
+    font-size: 45px;
+}
+
+.panduan-header h2 {
+    color: #173b62;
+    font-size: 24px;
+    margin: 0 0 6px;
+}
+
+.panduan-header p {
+    color: #718096;
+    margin: 0;
+    font-size: 13px;
+}
+
+.panduan-content {
+    display: grid;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.panduan-step {
+    padding: 18px;
+    border-radius: 15px;
+    line-height: 1.7;
+}
+
+.panduan-step h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.panduan-step p {
+    margin: 0;
+    font-size: 14px;
+    color: #344b62;
+}
+
+.panduan-step.sebelum { background: #eaf3ff; }
+.panduan-step.saat { background: #fff3e5; }
+.panduan-step.setelah { background: #e9f8ef; }
+
+.panduan-tip {
+    padding: 17px;
+    border-radius: 14px;
+    background: #102c46;
+    color: white;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.panduan-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.panduan-footer button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #1769aa;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .panduan-box { padding: 20px; }
+    .panduan-header h2 { font-size: 19px; }
+    .panduan-footer { align-items: stretch; flex-direction: column; }
+}
+
+
+/* =====================================================
+   SIGAP GEO — FINAL VISUAL REFRESH
+   Sidebar batik minimal, panorama, dan navigasi per menu
+   ===================================================== */
+:root {
+  --sigap-navy: #061d38;
+  --sigap-navy-2: #08284b;
+  --sigap-blue: #087cf0;
+  --sigap-gold: #e8b83f;
+}
+html, body { height: 100%; overflow: hidden; }
+body { background: #061b34; color: #f5f8ff; }
+.app { height: 100vh; min-height: 0; overflow: hidden; background: linear-gradient(135deg,#061a32,#08294d 60%,#04162b); }
+.sidebar {
+  position: relative; z-index: 20; width: 255px; height: 100vh; min-height: 0;
+  padding: 22px 17px 18px; overflow-y: auto; overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(24,104,166,.18),transparent 42%),
+    linear-gradient(180deg,#071d38 0%,#062747 58%,#041b34 100%);
+  border-right: 1px solid rgba(61,157,232,.35);
+  box-shadow: 10px 0 30px rgba(0,0,0,.22);
+}
+.sidebar::before, .sidebar::after { content:""; position:absolute; pointer-events:none; z-index:0; }
+.sidebar::before {
+  top:0; left:0; right:0; height:125px; opacity:.22;
+  background-image: radial-gradient(circle at 10px 10px, transparent 5px, #d8a936 5.6px, transparent 6.4px), radial-gradient(circle at 22px 22px, transparent 5px, #d8a936 5.6px, transparent 6.4px);
+  background-size:32px 32px; mask-image:linear-gradient(#000,transparent);
+}
+.sidebar::after {
+  right:-24px; bottom:-16px; width:150px; height:115px; opacity:.48;
+  background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 8px,rgba(231,184,63,.65) 9px 10px,transparent 11px 17px);
+}
+.brand, .menu-label, .sidebar nav, .sidebar-bottom { position:relative; z-index:1; }
+.brand { display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; margin:0 0 24px; padding:9px 8px 22px; border-bottom:2px solid transparent; border-image:linear-gradient(90deg,transparent,#e8b83f,transparent) 1; }
+.brand-icon { width:84px; height:68px; min-width:84px; background:transparent; border-radius:0; font-size:55px; filter:drop-shadow(0 5px 5px rgba(0,0,0,.3)); }
+.brand-text h2 { font-size:25px; letter-spacing:.5px; margin:0 0 3px; }
+.brand-text h2::first-line { color:#fff; }
+.brand-text small { color:#d5e2f1; font-size:10px; line-height:1.45; }
+.menu-label { color:#efc44f; font-size:11px; letter-spacing:1.2px; margin:0 0 12px; padding:0 12px; }
+.sidebar nav { gap:6px; }
+.nav-link {
+  min-height:45px; display:flex; align-items:center; gap:10px; padding:5px 9px;
+  border:1px solid rgba(97,151,202,.10); border-radius:13px;
+  color:#eef5ff; background:rgba(3,24,47,.38); font-size:13px; font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025); transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.nav-link:hover { transform:translateX(3px); background:rgba(27,72,116,.75); color:#fff; }
+.nav-link.active { background:linear-gradient(100deg,#087ef2,#0754bd); border-color:#2798ff; color:#fff; box-shadow:0 0 0 1px rgba(56,161,255,.35),0 0 17px rgba(0,128,255,.48),inset 0 1px 0 rgba(255,255,255,.22); }
+.nav-icon { width:35px; height:35px; flex:0 0 35px; display:grid; place-items:center; border-radius:10px; color:white; font-size:20px; font-weight:800; box-shadow:inset 0 1px 0 rgba(255,255,255,.22); }
+.icon-dashboard {background:linear-gradient(145deg,#20a9ff,#0870d9)}
+.icon-magma {background:linear-gradient(145deg,#ff625e,#d92736)}
+.icon-map {background:linear-gradient(145deg,#18c991,#079d70)}
+.icon-action {background:linear-gradient(145deg,#a35cf4,#6426c6)}
+.icon-alert {background:linear-gradient(145deg,#ffad35,#f07819)}
+.icon-report {background:linear-gradient(145deg,#5ca9f3,#2864bd)}
+.icon-history {background:linear-gradient(145deg,#32a6e9,#1766bd)}
+.icon-game {background:linear-gradient(145deg,#df76e9,#ad43c9)}
+.icon-rank {background:linear-gradient(145deg,#ffd34d,#ed9d0b)}
+.sidebar-bottom { display:flex; align-items:flex-start; gap:9px; margin-top:22px; padding:18px 9px 4px; border-top:2px solid transparent; border-image:linear-gradient(90deg,transparent,#e8b83f,transparent) 1; color:#fff; font-size:12px; }
+.status-indicator { width:10px; height:10px; margin-top:3px; box-shadow:0 0 10px #32e778; }
+.sidebar-status-copy { display:flex; flex-direction:column; gap:4px; }
+.sidebar-status-copy strong { font-size:12px; color:#fff; }
+.sidebar-status-copy small { color:#b9cbe0; font-size:9px; }
+.main-content { height:100vh; min-height:0; overflow-y:auto; overflow-x:hidden; padding:0 28px 20px; background:radial-gradient(ellipse at 60% 0%,rgba(23,86,143,.25),transparent 42%),#061d38; }
+.topbar {
+  position:relative; min-height:112px; margin:0 -28px 17px; padding:18px 30px;
+  display:flex; justify-content:flex-end; align-items:flex-start; overflow:hidden;
+  background:linear-gradient(90deg,rgba(3,25,51,.15),rgba(3,25,51,.04)),url('/sigap-panorama.png') center 43%/cover no-repeat;
+  border-bottom:1px solid rgba(104,185,245,.42); box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+.topbar::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(3,23,47,.15),transparent 55%,rgba(3,23,47,.18)); pointer-events:none; }
+.topbar-spacer { flex:1; }
+.topbar-right { position:relative; z-index:1; gap:12px; }
+.live-badge { display:flex; align-items:center; gap:8px; padding:9px 14px; color:#f4f8ff; background:rgba(6,31,60,.82); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px); font-size:11px; text-transform:none; }
+.live-badge i { width:9px; height:9px; display:inline-block; border-radius:50%; background:#20e66d; box-shadow:0 0 10px #20e66d; }
+.topbar-icon, .profile { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.2); border-radius:50%; color:#fff; background:rgba(6,31,60,.82); font-size:18px; }
+.profile { font-size:12px; }
+.welcome-card { min-height:116px; margin-bottom:18px; padding:22px 26px; border:1px solid rgba(47,160,255,.75); border-radius:15px; background:linear-gradient(90deg,rgba(4,43,88,.96),rgba(6,56,112,.83) 56%,rgba(5,39,77,.35)),url('/sigap-panorama.png') right 55%/cover no-repeat; box-shadow:0 0 18px rgba(0,126,255,.16),inset 0 1px 0 rgba(255,255,255,.1); }
+.welcome-tag { color:#ffd34d; margin-bottom:8px; font-size:10px; }
+.welcome-card h2 { color:#fff; font-size:22px; margin-bottom:6px; }
+.welcome-card p:last-child { color:#e3efff; font-size:12px; }
+.welcome-icon { display:none; }
+.section { margin-bottom:18px; }
+.section-heading { margin-bottom:11px; }
+.section-heading h2 { color:#f3f7ff; font-size:17px; }
+.section-heading p { color:#a9bed5; }
+.dashboard-stats .section-heading { margin-bottom:10px; }
+.stats-grid { gap:12px; }
+.stat-card { min-height:96px; padding:13px 15px; border-radius:13px; border:1px solid rgba(255,255,255,.45); box-shadow:0 6px 18px rgba(0,0,0,.15); }
+.stat-card:nth-child(1) { background:linear-gradient(135deg,#f7d7dc,#f3c3cc); }
+.stat-card:nth-child(2) { background:linear-gradient(135deg,#d9edff,#b8d9f7); }
+.stat-card:nth-child(3) { background:linear-gradient(135deg,#fff1cf,#f2dfae); }
+.stat-card:nth-child(4) { background:linear-gradient(135deg,#e9ddff,#d3c3f6); }
+.stat-card h3 { color:#102746; font-size:15px; margin:8px 0 5px; }
+.stat-card p, .stat-top { color:#314761; }
+.stat-top { font-size:11px; }
+.stat-icon { width:33px; height:33px; font-size:18px; }
+#peta { padding:13px; border:1px solid rgba(38,153,246,.65); border-radius:15px; background:linear-gradient(135deg,rgba(7,42,78,.95),rgba(5,30,58,.96)); box-shadow:0 0 15px rgba(0,126,255,.13); }
+#peta .section-heading { padding:0 3px; }
+#peta .section-heading h2 { color:#f5f8ff; }
+#peta .section-heading p { color:#b4c9df; }
+.map-label { color:#b9dfff; background:rgba(13,80,139,.65); }
+#map { height:clamp(230px,34vh,330px); border:1px solid rgba(70,165,240,.55); border-radius:12px; }
+.map-caption { color:#a8bfd7; }
+.information-panel, .leaderboard-card, #game .information-panel { background:#f9fbff; color:#18314f; border:1px solid #d8e6f4; box-shadow:0 8px 24px rgba(0,0,0,.16); }
+.information-panel h3 { color:#18314f; }
+.section:not(.dashboard-stats):not(#peta) { padding-top:8px; }
+.section[hidden], .welcome-card[hidden] { display:none !important; }
+.main-content > .section:not(.dashboard-stats):not(#peta) { display:none; }
+.main-content > .section[style*="display: block"] { display:block !important; }
+.main-content > .section#peta[style*="display: none"] { display:none !important; }
+.main-content > .dashboard-stats[hidden] { display:none !important; }
+.main-content > .welcome-card[hidden] { display:none !important; }
+/* Dashboard muat satu layar laptop; halaman fitur dapat digulir sendiri. */
+body.dashboard-view .main-content { overflow-y:hidden; }
+body.dashboard-view #map { height:clamp(220px,32vh,300px); }
+body.dashboard-view .map-caption { display:none; }
+body.dashboard-view footer { display:none; }
+@media (max-width:1100px) {
+  .sidebar { width:230px; }
+  .main-content { padding-left:20px; padding-right:20px; }
+  .topbar { margin-left:-20px; margin-right:-20px; }
+}
+@media (max-width:760px) {
+  html,body { height:auto; overflow:auto; }
+  .app { height:auto; min-height:100vh; display:block; overflow:visible; }
+  .sidebar { width:100%; height:auto; max-height:none; padding:15px; }
+  .brand { flex-direction:row; justify-content:flex-start; text-align:left; margin-bottom:14px; }
+  .brand-icon { width:55px; height:50px; min-width:55px; font-size:42px; }
+  .sidebar nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .nav-link { font-size:11px; min-height:42px; }
+  .nav-icon { width:30px; height:30px; flex-basis:30px; font-size:17px; }
+  .sidebar-bottom { margin-top:14px; }
+  .main-content { height:auto; min-height:calc(100vh - 420px); overflow:visible; padding:0 14px 20px; }
+  .topbar { min-height:100px; margin:0 -14px 14px; padding:14px; }
+  .welcome-card { padding:18px; }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #map { height:300px; }
+  body.dashboard-view .main-content { overflow:visible; }
+}
+@media (max-height:760px) and (min-width:761px) {
+  .sidebar { padding-top:12px; padding-bottom:10px; }
+  .brand { margin-bottom:12px; padding-bottom:12px; }
+  .brand-icon { height:48px; font-size:42px; }
+  .brand-text h2 { font-size:22px; }
+  .nav-link { min-height:39px; padding:4px 8px; }
+  .nav-icon { width:30px; height:30px; flex-basis:30px; }
+  .sidebar nav { gap:4px; }
+  .sidebar-bottom { margin-top:10px; padding-top:10px; }
+}
+
+
+/* ==========================================================
+   SIGAP GEO — PENYEMPURNAAN VISUAL SELURUH MENU
+   Tambahan aman: tidak mengubah endpoint atau logika fitur.
+   ========================================================== */
+
+/* Sidebar: logo lebih terbaca dan ikon gunung berasap */
+.brand { gap: 8px !important; padding-top: 13px !important; padding-bottom: 23px !important; }
+.brand-icon {
+  position: relative;
+  width: 96px !important; height: 78px !important;
+  min-width: 96px !important; font-size: 66px !important;
+  filter: drop-shadow(0 7px 9px rgba(0,0,0,.42));
+  animation: sigap-volcano-glow 3.8s ease-in-out infinite;
+}
+.brand-icon::after {
+  content: "☁";
+  position: absolute;
+  top: -10px; left: 49%;
+  color: #eef6ff;
+  font-size: 25px;
+  text-shadow: 0 0 10px rgba(255,255,255,.65);
+  animation: sigap-smoke 2.7s ease-in-out infinite;
+  pointer-events: none;
+}
+.brand-text h2 { font-size: 29px !important; letter-spacing: 1.2px !important; }
+.brand-text small { font-size: 11px !important; line-height: 1.55 !important; }
+@keyframes sigap-smoke {
+  0%,100% { transform: translate(-50%,5px) scale(.82); opacity:.45; }
+  50% { transform: translate(-43%,-7px) scale(1.18); opacity:.95; }
+}
+@keyframes sigap-volcano-glow {
+  0%,100% { filter: drop-shadow(0 5px 6px rgba(0,0,0,.35)); }
+  50% { filter: drop-shadow(0 5px 11px rgba(255,130,55,.42)); }
+}
+
+/* Status sistem dapat diminimalkan tanpa menghilangkan indikator */
+.sidebar-bottom { position:relative; padding-right:34px !important; }
+.status-toggle {
+  position:absolute; right:2px; top:13px;
+  width:25px; height:25px; border:1px solid rgba(226,190,91,.45);
+  border-radius:8px; color:#ffe08a; background:rgba(255,255,255,.08);
+  font-size:18px; line-height:1; cursor:pointer;
+}
+.status-toggle:hover { background:rgba(255,255,255,.18); }
+.sidebar-bottom.status-collapsed { min-height:34px; padding-top:10px !important; }
+.sidebar-bottom.status-collapsed .sidebar-status-copy { display:none; }
+.sidebar-bottom.status-collapsed { padding-right:34px; }
+
+/* Tipografi dan kartu ringkasan dashboard */
+.section-heading h2 { font-size:20px !important; letter-spacing:.1px; }
+.section-heading p { font-size:13px !important; }
+.stat-card { min-height:118px; padding:17px 18px !important; }
+.stat-top { font-size:13px !important; font-weight:700; }
+.stat-card h3 { font-size:19px !important; line-height:1.35; }
+.stat-card p { font-size:13px !important; line-height:1.5; color:#314761 !important; }
+
+/* SIGAP MAGMA LIVE: panel informasi lebih besar dan berkelas */
+#magma .section-heading { margin-bottom:20px; }
+#magma .section-heading h2 { font-size:25px !important; }
+#magma .section-heading p { font-size:14px !important; }
+#magma .information-panel {
+  position:relative; overflow:hidden; align-items:center;
+  min-height:112px; margin:0 0 13px; padding:25px 27px !important;
+  border:1px solid rgba(102,181,244,.42) !important;
+  border-radius:17px !important;
+  color:#f3f8ff !important;
+  background:linear-gradient(115deg,#0b2c50 0%,#123f6b 58%,#0a294a 100%) !important;
+  box-shadow:0 9px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#magma .information-panel::after {
+  content:""; position:absolute; width:190px; height:190px; right:-65px; top:-95px;
+  border:1px solid rgba(116,190,245,.16); border-radius:50%;
+  box-shadow:0 0 0 18px rgba(116,190,245,.035),0 0 0 38px rgba(116,190,245,.025);
+  pointer-events:none;
+}
+#magma .panel-icon {
+  width:60px !important; height:60px !important; flex:0 0 60px;
+  border-radius:16px !important; font-size:29px !important;
+  background:linear-gradient(145deg,#1b6095,#10395f) !important;
+  border:1px solid rgba(160,211,255,.24);
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+}
+#magma .information-panel h3 { color:#fff !important; font-size:19px !important; margin-bottom:9px !important; }
+#magma .information-panel p { color:#d4e6f8 !important; font-size:15px !important; line-height:1.65 !important; }
+#magma .waiting-badge { font-size:12px !important; padding:10px 14px !important; }
+
+/* SIGAP MAP: legenda dan kontrol layer terbaca */
+#peta .leaflet-control-layers {
+  color:#17324f !important; background:rgba(255,255,255,.97) !important;
+  border:1px solid #b7d3ed !important; border-radius:12px !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.2) !important;
+  font-size:13px !important; line-height:1.7 !important;
+}
+#peta .leaflet-control-layers label { color:#17324f !important; font-weight:700; }
+#peta .leaflet-control-layers-selector { accent-color:#087cf0; }
+#peta .sigap-legend {
+  color:#17324f !important; background:rgba(255,255,255,.98) !important;
+  border:1px solid #b7d3ed !important; border-radius:12px !important;
+  box-shadow:0 6px 20px rgba(0,0,0,.22) !important;
+  padding:12px 13px !important; min-width:190px !important;
+  max-width:230px !important; font-size:12px !important;
+  line-height:1.55 !important;
+}
+#peta .sigap-legend strong { color:#102d4d !important; font-size:13px !important; }
+#peta .sigap-legend span { color:#29435e !important; font-size:12px !important; }
+#peta .sigap-legend small { color:#526a82 !important; }
+#peta .leaflet-control-zoom a {
+  color:#15395d !important; font-weight:800 !important;
+}
+
+/* SIGAP ACTION: foto tetap tampak, teks kontras di atas overlay */
+#aksi .section-heading h2 { font-size:25px !important; }
+#aksi .section-heading p { font-size:14px !important; color:#bfd3e8 !important; }
+#aksi .action-grid { gap:19px !important; }
+#aksi .action-card {
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:245px; padding:25px !important;
+  display:flex; flex-direction:column; align-items:flex-start;
+  justify-content:flex-end;
+  border:1px solid rgba(126,190,240,.35) !important;
+  border-radius:18px !important;
+  background-color:#10365d !important;
+  background-size:cover !important; background-position:center !important;
+  box-shadow:0 10px 25px rgba(0,0,0,.2) !important;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+#aksi .action-card::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg,rgba(3,20,40,.10) 0%,rgba(3,20,40,.55) 38%,rgba(3,20,40,.96) 100%);
+}
+#aksi .action-card:hover { transform:translateY(-5px); box-shadow:0 16px 30px rgba(0,0,0,.3) !important; }
+#aksi .action-card > span { font-size:34px !important; margin-bottom:8px; }
+#aksi .action-card h3 { color:#fff !important; font-size:19px !important; margin:5px 0 8px !important; }
+#aksi .action-card p { color:#e1edfa !important; font-size:14px !important; line-height:1.65 !important; }
+#aksi .action-detail-btn {
+  margin-top:14px; padding:11px 15px; border:1px solid rgba(255,255,255,.35);
+  border-radius:10px; color:#fff; background:rgba(20,111,190,.82);
+  font-size:13px; font-weight:700; cursor:pointer; transition:.2s ease;
+}
+#aksi .action-detail-btn:hover { background:#fff; color:#12395f; transform:translateY(-2px); }
+
+/* Popup panduan: selaras dengan tema SIGAP, bukan panel putih polos */
+.panduan-box {
+  color:#eaf3ff !important;
+  background:linear-gradient(145deg,#092746,#103c64) !important;
+  border:1px solid rgba(111,185,242,.42);
+  box-shadow:0 25px 80px rgba(0,0,0,.5) !important;
+}
+.panduan-header { border-bottom-color:rgba(195,220,245,.2) !important; }
+.panduan-header h2 { color:#fff !important; font-size:27px !important; }
+.panduan-header p, .panduan-footer { color:#c2d6eb !important; }
+.panduan-close { color:#fff !important; background:#1c4d78 !important; }
+.panduan-step { border:1px solid rgba(255,255,255,.12); box-shadow:0 5px 14px rgba(0,0,0,.12); }
+.panduan-step h3 { color:#173b62; font-size:17px !important; }
+.panduan-step p { font-size:14px !important; line-height:1.75 !important; }
+.panduan-tip { background:linear-gradient(120deg,#0c3458,#174d78) !important; border:1px solid rgba(126,190,240,.3); }
+.panduan-footer button { background:linear-gradient(135deg,#1687dc,#0759a6) !important; }
+
+/* SIGAP ALERT: kartu peringatan dengan kontras yang kuat */
+#alert .information-panel {
+  align-items:flex-start; padding:25px !important; border-radius:17px !important;
+  color:#eff7ff !important; background:linear-gradient(120deg,#102f50,#0b2745) !important;
+  border:1px solid rgba(99,174,235,.42) !important;
+  box-shadow:0 9px 24px rgba(0,0,0,.2) !important;
+}
+#alert .panel-icon { width:56px !important; height:56px !important; flex:0 0 56px; font-size:27px !important; background:#244c70 !important; }
+#alert h3 { color:#fff !important; font-size:21px !important; }
+#alert p, #alert #geo-alert-list { color:#dceafa !important; font-size:14px !important; line-height:1.7; }
+#alert small { display:block; margin-top:12px; color:#a9c2dc !important; font-size:12px !important; }
+
+/* SIGAP REPORT: ganti panel putih inline menjadi navy premium */
+#laporan .geo-report-banner { border:1px solid rgba(102,181,244,.45); }
+#laporan .information-panel {
+  color:#edf5ff !important;
+  background:linear-gradient(145deg,#0d2d4e,#123c63) !important;
+  border:1px solid rgba(110,180,235,.38) !important;
+  box-shadow:0 9px 24px rgba(0,0,0,.18) !important;
+}
+#laporan .information-panel h2 { color:#fff !important; font-size:22px !important; }
+#laporan .information-panel p { color:#c5d8eb !important; font-size:14px !important; }
+#laporan label { color:#edf5ff !important; font-size:14px !important; font-weight:700; }
+#laporan input:not([type="file"]), #laporan select, #laporan textarea {
+  color:#18314f !important; background:#f7fbff !important;
+  border:1px solid #9bbbd8 !important; font-size:14px !important;
+  min-height:44px;
+}
+#laporan textarea { min-height:120px; }
+#laporan input[type="file"] { color:#d8e8f8 !important; font-size:13px; }
+#laporan #geo-report-form button[type="submit"] {
+  min-height:46px; padding:13px 22px !important;
+  background:linear-gradient(135deg,#1688e5,#0757a5) !important;
+  box-shadow:0 7px 17px rgba(0,0,0,.2);
+  font-size:14px !important;
+}
+#laporan #geo-report-list > div {
+  background:rgba(255,255,255,.97) !important;
+  border-color:#c7d9eb !important;
+}
+#laporan #geo-report-list strong { color:#173653 !important; }
+
+/* SIGAP GAME: jarak dan ukuran panel lebih nyaman */
+#game { padding-top:12px; }
+#game .section-header { margin-bottom:22px; }
+#game .section-header h2 { font-size:26px !important; color:#fff; }
+#game .section-header p { color:#c2d6eb; font-size:14px; }
+#game .game-panel, #game .information-panel {
+  margin-top:14px; margin-bottom:18px;
+  padding:32px !important; border-radius:20px !important;
+}
+#game #game-start, #game #game-play, #game #game-result {
+  margin-top:14px; padding:27px !important; border-radius:17px;
+}
+#game #game-question { font-size:27px !important; line-height:1.55 !important; }
+#game #game-options { gap:16px !important; }
+#game #game-options button { min-height:82px; font-size:16px !important; }
+
+/* Mobile/tablet: tetap rapi dan tidak melebar */
+@media (max-width:900px) {
+  #aksi .action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:650px) {
+  .brand-icon { width:64px !important; height:58px !important; min-width:64px !important; font-size:48px !important; }
+  .brand-text h2 { font-size:23px !important; }
+  #magma .information-panel { padding:18px !important; }
+  #magma .information-panel h3 { font-size:17px !important; }
+  #magma .information-panel p { font-size:13px !important; }
+  #aksi .action-grid { grid-template-columns:1fr; }
+  #aksi .action-card { min-height:220px; }
+  #laporan .information-panel { padding:16px !important; }
+  #game .game-panel, #game .information-panel { padding:18px !important; }
+  #game #game-question { font-size:21px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon, .brand-icon::after { animation:none !important; }
+  #aksi .action-card { transition:none !important; }
+}
+
+
+
+/* ==========================================================
+   SIGAP GEO — POLISH VISUAL & KONTROL LEGENDA PETA
+   Tambahan di akhir stylesheet agar mengungguli aturan lama.
+   ========================================================== */
+
+/* Sidebar: motif batik emas lebih terlihat, tanpa garis dekoratif di tiap menu */
+.sidebar::before { opacity:.34 !important; }
+.sidebar::after {
+  right:-8px !important; bottom:0 !important;
+  width:178px !important; height:138px !important;
+  opacity:.62 !important;
+}
+.sidebar nav .nav-link::before,
+.sidebar nav .nav-link::after { content:none !important; }
+
+/* Identitas SIGAP GEO lebih jelas */
+.brand-icon {
+  width:100px !important; min-width:100px !important; height:88px !important;
+  font-size:72px !important;
+}
+.brand-text h2 { font-size:31px !important; }
+.brand-text small { font-size:11.5px !important; }
+
+/* Magma Live: lebih lapang, jelas, dan terasa seperti panel data utama */
+#magma { padding-top:4px; }
+#magma .section-heading { align-items:center; margin-bottom:24px !important; }
+#magma .section-heading h2 { font-size:29px !important; }
+#magma .section-heading p { font-size:15px !important; }
+#magma .information-panel {
+  min-height:138px !important;
+  margin-bottom:17px !important;
+  padding:30px 32px !important;
+  border-radius:20px !important;
+}
+#magma .panel-icon { width:68px !important; height:68px !important; flex-basis:68px !important; font-size:32px !important; }
+#magma .information-panel h3 { font-size:21px !important; }
+#magma .information-panel p { font-size:16px !important; }
+
+/* Peta: legenda kiri tidak terpotong dan dapat diminimalkan */
+#peta .leaflet-bottom.leaflet-left { left:8px !important; bottom:8px !important; }
+#peta .sigap-legend {
+  box-sizing:border-box !important;
+  width:min(270px, calc(100vw - 310px)) !important;
+  min-width:205px !important; max-width:270px !important;
+  max-height:280px !important; overflow:auto !important;
+  padding:12px 13px !important;
+  font-size:13px !important; line-height:1.55 !important;
+  z-index:1000 !important;
+}
+#peta .sigap-legend-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  position:sticky; top:-12px; z-index:2;
+  margin:-12px -13px 0; padding:10px 12px;
+  color:#102d4d; background:#f8fbff;
+  border-bottom:1px solid #d6e5f4;
+}
+#peta .sigap-legend-heading strong { color:#102d4d !important; font-size:14px !important; }
+#peta .sigap-legend-toggle {
+  flex:0 0 29px; width:29px; height:29px;
+  border:1px solid #9bbbd8; border-radius:8px;
+  background:#e8f3ff; color:#12395f;
+  font-size:20px; font-weight:800; line-height:1;
+  cursor:pointer;
+}
+#peta .sigap-legend-body { display:block; }
+#peta .sigap-legend.legend-collapsed {
+  width:220px !important; min-width:0 !important;
+  max-height:54px !important; overflow:hidden !important;
+}
+#peta .sigap-legend.legend-collapsed .sigap-legend-body { display:none !important; }
+#peta .sigap-legend span { white-space:normal !important; }
+#peta .sigap-legend small { display:block; line-height:1.5; }
+
+/* Action: isi popup lebih mudah dibaca, tetap memakai warna tematik */
+.panduan-box { background:linear-gradient(145deg,#092746,#103c64) !important; }
+.panduan-step.sebelum,
+.panduan-step.saat,
+.panduan-step.setelah {
+  color:#eff7ff !important;
+  background:linear-gradient(135deg,#17466d,#123654) !important;
+  border:1px solid rgba(160,207,245,.25) !important;
+}
+.panduan-step h3 { color:#fff !important; }
+.panduan-step p { color:#d8e8f8 !important; }
+.panduan-tip { color:#f4f9ff !important; }
+
+/* Alert: area informasi dibuat lebih terstruktur */
+#alert .information-panel { min-height:170px; }
+#alert #geo-alert-list > div,
+#alert #geo-alert-list > p {
+  margin-top:10px; padding:12px 14px;
+  border:1px solid rgba(164,205,240,.22);
+  border-radius:11px; background:rgba(255,255,255,.07);
+}
+#alert #geo-alert-list strong { color:#fff !important; }
+
+/* Report: kartu statistik dan teks lebih besar, konsisten dengan navy */
+#laporan .geo-report-banner { min-height:230px !important; padding:36px !important; }
+#laporan .geo-report-banner h2 { font-size:36px !important; }
+#laporan > div[style*="grid-template-columns:repeat(4"] > div {
+  background:linear-gradient(145deg,#123b62,#0b2b4b) !important;
+  border:1px solid rgba(124,187,235,.35) !important;
+  box-shadow:0 7px 18px rgba(0,0,0,.16) !important;
+}
+#laporan > div[style*="grid-template-columns:repeat(4"] > div div,
+#laporan > div[style*="grid-template-columns:repeat(4"] > div small {
+  color:#d4e5f5 !important; font-size:12px !important;
+}
+#laporan > div[style*="grid-template-columns:repeat(4"] > div h2 {
+  color:#fff !important; font-size:27px !important;
+}
+#laporan .information-panel { padding:24px !important; }
+#laporan .information-panel h2 { font-size:24px !important; }
+#laporan .information-panel p { font-size:14px !important; line-height:1.65 !important; }
+#laporan label { font-size:14px !important; }
+#laporan input:not([type="file"]), #laporan select, #laporan textarea {
+  padding:12px !important; font-size:15px !important;
+}
+
+/* Game: ruang antar elemen dan kontrol lebih lega */
+#game .game-panel, #game .information-panel { gap:22px; }
+#game #game-start, #game #game-play, #game #game-result { margin-bottom:20px; }
+#game #game-options button { padding:20px !important; }
+
+/* Layar kecil: legenda tetap muat di area peta */
+@media (max-width:760px) {
+  #peta .sigap-legend {
+    width:min(245px, calc(100vw - 42px)) !important;
+    min-width:190px !important; max-width:245px !important;
+    max-height:210px !important;
+  }
+  #peta .sigap-legend.legend-collapsed { width:205px !important; }
+  #magma .information-panel { padding:20px !important; min-height:110px !important; }
+  #magma .information-panel p { font-size:14px !important; }
+  #laporan .geo-report-banner { padding:24px !important; }
+  #laporan .geo-report-banner h2 { font-size:29px !important; }
+}
+
+
+/* ===== REVISI DASHBOARD LANJUTAN ===== */
+/* Banner sambutan: foto panorama terlihat jelas tanpa kotak biru */
+.welcome-card {
+  min-height:150px !important;
+  padding:16px 30px 26px !important;
+  margin-top:0 !important;
+  align-items:flex-start !important;
+  background-image:url('/sigap-panorama.png') !important;
+  background-position:center 54% !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-color:transparent !important;
+  border:0 !important;
+  border-radius:12px !important;
+  box-shadow:inset 0 -35px 55px rgba(4,20,38,.28) !important;
+}
+.welcome-card > div:first-child {
+  position:relative; z-index:1;
+  transform:translateY(-5px);
+  max-width:850px;
+}
+.welcome-card .welcome-tag {
+  color:#ffe078 !important;
+  font-size:15px !important;
+  font-weight:900 !important;
+  letter-spacing:2px !important;
+  margin-bottom:10px !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+.welcome-card h2 {
+  color:#fff !important;
+  font-size:30px !important;
+  line-height:1.25 !important;
+  margin-bottom:9px !important;
+  text-shadow:0 2px 9px rgba(0,0,0,.85);
+}
+.welcome-card p:last-child {
+  color:#fff !important;
+  font-size:15px !important;
+  line-height:1.55 !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
+}
+.welcome-card .welcome-icon { display:none !important; }
+
+/* Pojok kanan atas: keterangan sumber data dan status non-resmi */
+.topbar-right { gap:10px !important; }
+.source-disclaimer {
+  display:inline-block;
+  max-width:440px;
+  padding:7px 11px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:9px;
+  background:rgba(5,22,42,.72);
+  color:#f2f7ff;
+  font-size:10px;
+  line-height:1.4;
+  text-align:right;
+  backdrop-filter:blur(7px);
+}
+
+/* Ringkasan dibuat sedikit lebih ringkas; peta diperbesar */
+.dashboard-stats .section-heading { margin-bottom:8px !important; }
+.dashboard-stats .section-heading h2 { font-size:17px !important; }
+.dashboard-stats .section-heading p { font-size:11px !important; }
+.dashboard-stats .stats-grid { gap:11px !important; }
+.dashboard-stats .stat-card { padding:15px 16px !important; }
+.dashboard-stats .stat-card h3 { font-size:16px !important; margin:13px 0 6px !important; }
+.dashboard-stats .stat-card p { font-size:10px !important; line-height:1.45 !important; }
+#peta #map { height:clamp(390px,48vh,560px) !important; }
+
+@media (max-width:900px) {
+  .source-disclaimer { max-width:290px; font-size:9px; }
+  .welcome-card h2 { font-size:25px !important; }
+  .welcome-card .welcome-tag { font-size:13px !important; }
+}
+@media (max-width:650px) {
+  .topbar-right { flex-wrap:wrap; justify-content:flex-end; }
+  .source-disclaimer { order:5; width:100%; max-width:none; text-align:left; }
+  .welcome-card { min-height:155px !important; padding:15px 17px 22px !important; }
+  .welcome-card h2 { font-size:22px !important; }
+  .welcome-card .welcome-tag { font-size:12px !important; letter-spacing:1.3px !important; }
+  .welcome-card p:last-child { font-size:13px !important; }
+  #peta #map { height:380px !important; }
+}
+
+
+/* =====================================================
+   SIGAP-GEO — PENYEMPURNAAN VISUAL TERPADU
+   Tambahan aman: tidak mengubah ID atau logika JavaScript.
+===================================================== */
+
+/* Dashboard: panorama lebih jernih dan teks sambutan lebih tegas */
+.welcome-card {
+  position:relative !important;
+  isolation:isolate !important;
+  min-height:160px !important;
+  padding:14px 30px 25px !important;
+  background-image:url('/sigap-panorama.png') !important;
+  background-position:center 53% !important;
+  background-size:cover !important;
+  border:1px solid rgba(153,205,245,.38) !important;
+  box-shadow:inset 0 0 0 1000px rgba(4,23,43,.10), 0 8px 22px rgba(0,0,0,.16) !important;
+}
+.welcome-card > div:first-child { transform:translateY(-9px) !important; }
+.welcome-card .welcome-tag {
+  color:#ffe58a !important;
+  font-size:17px !important;
+  font-weight:900 !important;
+  letter-spacing:2.1px !important;
+  margin-bottom:11px !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+.welcome-card h2 {
+  color:#fff !important;
+  font-size:32px !important;
+  line-height:1.24 !important;
+  font-weight:850 !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.95) !important;
+}
+.welcome-card p:last-child {
+  color:#fff !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+
+/* Dashboard: ringkasan kompak, peta tetap nyaman dilihat */
+.dashboard-stats .section-heading h2 { font-size:16px !important; }
+.dashboard-stats .section-heading p { font-size:10px !important; }
+.dashboard-stats .stat-card { min-height:105px !important; padding:13px 15px !important; }
+.dashboard-stats .stat-top { font-size:11px !important; }
+.dashboard-stats .stat-card h3 { font-size:15px !important; margin:10px 0 5px !important; }
+.dashboard-stats .stat-card p { font-size:10px !important; }
+body.dashboard-view #peta #map { height:clamp(340px,43vh,500px) !important; }
+
+/* Sigap Magma Live: panel data lebih premium, kontras dan lapang */
+#magma { padding:18px !important; border:1px solid rgba(91,173,239,.42) !important; border-radius:20px !important; background:linear-gradient(145deg,#071d35,#0b3155 58%,#092744) !important; box-shadow:0 14px 32px rgba(0,0,0,.20) !important; }
+#magma .section-heading { padding:5px 5px 12px !important; }
+#magma .section-heading h2 { color:#fff !important; font-size:30px !important; font-weight:850 !important; }
+#magma .section-heading p { color:#c5d9ed !important; font-size:15px !important; }
+#magma .waiting-badge { color:#fff3c4 !important; background:rgba(207,145,35,.20) !important; border:1px solid rgba(255,207,104,.45) !important; font-size:12px !important; font-weight:800 !important; }
+#magma .information-panel {
+  display:flex !important; align-items:center !important; gap:22px !important;
+  min-height:145px !important; margin:0 0 16px !important; padding:28px 30px !important;
+  border:1px solid rgba(123,190,242,.38) !important; border-radius:18px !important;
+  color:#f5f9ff !important;
+  background:linear-gradient(112deg,rgba(19,73,116,.96),rgba(10,43,75,.98)) !important;
+  box-shadow:0 10px 23px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#magma .panel-icon { width:70px !important; height:70px !important; flex:0 0 70px !important; border-radius:18px !important; color:#fff !important; background:linear-gradient(145deg,#237db7,#15517f) !important; font-size:34px !important; box-shadow:0 6px 16px rgba(0,0,0,.18) !important; }
+#magma .information-panel h3 { color:#fff !important; font-size:21px !important; font-weight:800 !important; margin-bottom:10px !important; }
+#magma .information-panel p { color:#dcecff !important; font-size:16px !important; line-height:1.75 !important; }
+
+/* Sigap Map: peta besar hampir memenuhi seluruh area konten */
+body:not(.dashboard-view) #peta { width:100% !important; padding:18px !important; }
+body:not(.dashboard-view) #peta #map {
+  width:100% !important;
+  height:clamp(590px,76vh,900px) !important;
+  min-height:590px !important;
+  border-radius:15px !important;
+}
+body:not(.dashboard-view) #peta .section-heading h2 { font-size:26px !important; }
+body:not(.dashboard-view) #peta .section-heading p { font-size:14px !important; }
+
+/* Sigap Report: teks deskripsi, label, kartu dan riwayat dibuat terbaca */
+#laporan { color:#edf5ff !important; }
+#laporan .geo-report-banner h2 { color:#fff !important; font-weight:850 !important; }
+#laporan .geo-report-banner p, #laporan .geo-report-banner span { color:#f0f6ff !important; }
+#laporan .information-panel { color:#f1f7ff !important; }
+#laporan .information-panel h2, #laporan .information-panel h3 { color:#fff !important; font-weight:800 !important; }
+#laporan .information-panel p { color:#d7e6f5 !important; }
+#laporan .information-panel label { color:#fff !important; font-weight:800 !important; font-size:15px !important; }
+#laporan .information-panel input::placeholder, #laporan .information-panel textarea::placeholder { color:#6c7f93 !important; opacity:1 !important; }
+#laporan .information-panel input, #laporan .information-panel select, #laporan .information-panel textarea { color:#173653 !important; font-weight:600 !important; }
+#laporan #geo-report-list { color:#173653 !important; }
+#laporan #geo-report-list > div, #laporan #geo-report-list article { color:#173653 !important; background:#f7fbff !important; }
+#laporan #geo-report-list p, #laporan #geo-report-list span, #laporan #geo-report-list small { color:#405a73 !important; }
+#laporan > div[style*="grid-template-columns:repeat(4"] > div div { color:#eaf4ff !important; font-weight:700 !important; }
+#laporan > div[style*="grid-template-columns:repeat(4"] > div h2 { color:#fff !important; font-weight:900 !important; }
+
+/* History: heading, deskripsi, kartu dan riwayat punya kontras yang kuat */
+#history .section-heading h2 { color:#fff !important; font-size:27px !important; font-weight:850 !important; }
+#history .section-heading p { color:#d2e2f2 !important; font-size:14px !important; font-weight:600 !important; }
+#history h2, #history h3 { font-weight:850 !important; }
+#history article h3 { color:#173653 !important; font-size:17px !important; }
+#history article p { color:#405a73 !important; font-size:13px !important; font-weight:600 !important; }
+#history .information-panel { color:#173653 !important; }
+#history .information-panel h3 { color:#173653 !important; }
+#history .information-panel p { color:#405a73 !important; font-weight:600 !important; }
+#history #history-list { color:#173653 !important; font-size:14px !important; font-weight:600 !important; }
+#history #history-list p, #history #history-list span, #history #history-list small { color:#405a73 !important; }
+
+/* Game: instruksi dan kuis jelas; panel interaktif tetap kontras */
+#game .section-header h2 { color:#fff !important; font-size:28px !important; font-weight:900 !important; }
+#game .section-header p { color:#d7e6f5 !important; font-size:15px !important; font-weight:600 !important; }
+#game .game-panel { color:#173653 !important; }
+#game .game-panel h3, #game .game-panel strong { color:#173653 !important; font-weight:850 !important; }
+#game .game-panel p, #game .game-panel label { color:#294761 !important; font-weight:600 !important; }
+#game #game-question { color:#173653 !important; font-size:25px !important; font-weight:800 !important; }
+#game #game-progress, #game #game-score { color:#174d7c !important; font-weight:850 !important; }
+#game #game-options button { color:#173653 !important; font-weight:750 !important; }
+
+/* Peringkat: teks tabel dan status lebih jelas */
+#leaderboard .leaderboard-card { color:#173653 !important; }
+#leaderboard .leaderboard-heading h2 { color:#173653 !important; font-size:26px !important; font-weight:900 !important; }
+#leaderboard .leaderboard-heading p { color:#405a73 !important; font-size:14px !important; font-weight:650 !important; }
+#leaderboard .leaderboard-table th { color:#12395f !important; font-size:14px !important; font-weight:900 !important; }
+#leaderboard .leaderboard-table td { color:#243f59 !important; font-size:14px !important; font-weight:750 !important; }
+#leaderboard #leaderboard-status { color:#405a73 !important; font-weight:650 !important; }
+
+@media (max-width:760px) {
+  .welcome-card { min-height:150px !important; padding:14px 18px 22px !important; }
+  .welcome-card .welcome-tag { font-size:13px !important; letter-spacing:1.3px !important; }
+  .welcome-card h2 { font-size:23px !important; }
+  .welcome-card p:last-child { font-size:13px !important; }
+  #magma { padding:12px !important; }
+  #magma .information-panel { padding:18px !important; min-height:110px !important; gap:14px !important; }
+  #magma .panel-icon { width:52px !important; height:52px !important; flex-basis:52px !important; font-size:25px !important; }
+  #magma .information-panel h3 { font-size:17px !important; }
+  #magma .information-panel p { font-size:14px !important; }
+  body:not(.dashboard-view) #peta #map { height:70vh !important; min-height:440px !important; }
+}
+
+/* ===== SENTUHAN AKHIR DASHBOARD: SATU PANORAMA, LEBIH JELAS ===== */
+/* Hilangkan panorama di bar paling atas agar foto tidak terlihat bertumpuk. */
+.topbar {
+  min-height:62px !important;
+  height:62px !important;
+  margin:0 -28px 10px !important;
+  padding:10px 30px !important;
+  align-items:center !important;
+  background:#061d38 !important;
+  border-bottom:1px solid rgba(104,185,245,.22) !important;
+  box-shadow:none !important;
+}
+.topbar::after { display:none !important; }
+.topbar-right { align-items:center !important; }
+
+/* Gunakan satu foto panorama besar di banner sambutan.
+   Posisi gambar sedikit lebih rendah agar gunung dan garis pantai terlihat. */
+.welcome-card {
+  min-height:218px !important;
+  height:218px !important;
+  margin:0 0 16px !important;
+  padding:22px 34px 28px !important;
+  display:flex !important;
+  align-items:flex-start !important;
+  background-color:#0b2945 !important;
+  background-image:
+    linear-gradient(90deg,rgba(2,18,35,.34) 0%,rgba(2,18,35,.13) 48%,rgba(2,18,35,.04) 100%),
+    url('/sigap-panorama.png') !important;
+  background-size:cover !important;
+  background-position:center 66% !important;
+  background-repeat:no-repeat !important;
+  border:1px solid rgba(157,207,245,.35) !important;
+  border-radius:13px !important;
+  box-shadow:inset 0 -25px 40px rgba(2,18,35,.18),0 8px 20px rgba(0,0,0,.15) !important;
+}
+.welcome-card > div:first-child {
+  max-width:1050px !important;
+  transform:translateY(-2px) !important;
+}
+.welcome-card .welcome-tag {
+  color:#ffe58a !important;
+  font-size:21px !important;
+  line-height:1.3 !important;
+  font-weight:950 !important;
+  letter-spacing:2.4px !important;
+  margin:0 0 12px !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+.welcome-card h2 {
+  color:#fff !important;
+  font-size:40px !important;
+  line-height:1.18 !important;
+  font-weight:900 !important;
+  margin:0 0 10px !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.95) !important;
+}
+.welcome-card p:last-child {
+  color:#fff !important;
+  font-size:18px !important;
+  line-height:1.5 !important;
+  font-weight:700 !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.95) !important;
+}
+.welcome-card .welcome-icon { display:none !important; }
+
+/* Peta Dashboard dibuat sedikit lebih ringkas dan seimbang dengan layar. */
+body.dashboard-view #peta #map {
+  height:clamp(285px,37vh,410px) !important;
+  min-height:285px !important;
+}
+body.dashboard-view #peta { padding:12px !important; }
+body.dashboard-view #peta .section-heading { margin-bottom:9px !important; }
+
+@media (max-width:900px) {
+  .welcome-card { min-height:195px !important; height:195px !important; padding:19px 24px !important; }
+  .welcome-card .welcome-tag { font-size:18px !important; }
+  .welcome-card h2 { font-size:32px !important; }
+  .welcome-card p:last-child { font-size:16px !important; }
+  body.dashboard-view #peta #map { height:clamp(280px,40vh,380px) !important; }
+}
+@media (max-width:650px) {
+  .topbar { min-height:58px !important; height:auto !important; margin:0 -14px 10px !important; padding:9px 14px !important; }
+  .welcome-card { min-height:190px !important; height:auto !important; padding:17px 18px 22px !important; background-position:center 64% !important; }
+  .welcome-card .welcome-tag { font-size:15px !important; letter-spacing:1.5px !important; }
+  .welcome-card h2 { font-size:27px !important; }
+  .welcome-card p:last-child { font-size:14px !important; }
+  body.dashboard-view #peta #map { height:320px !important; }
+}
+
+
+/* ===== FINAL POLISH: PANORAMA SAMPAI TEPI ATAS + DISCLAIMER RAPI ===== */
+body.dashboard-view .main-content {
+  position:relative !important;
+  padding-top:0 !important;
+}
+body.dashboard-view .topbar {
+  position:absolute !important;
+  top:14px !important;
+  right:38px !important;
+  left:auto !important;
+  z-index:20 !important;
+  width:auto !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  justify-content:flex-end !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+body.dashboard-view .topbar-spacer { display:none !important; }
+body.dashboard-view .topbar-right {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+}
+body.dashboard-view .source-disclaimer {
+  box-sizing:border-box !important;
+  display:block !important;
+  width:min(365px,31vw) !important;
+  max-width:365px !important;
+  padding:7px 11px !important;
+  border:1px solid rgba(226,239,255,.48) !important;
+  border-radius:10px !important;
+  background:rgba(4,22,42,.78) !important;
+  color:#f7fbff !important;
+  font-size:9px !important;
+  font-weight:600 !important;
+  line-height:1.3 !important;
+  letter-spacing:.02px !important;
+  text-align:center !important;
+  white-space:normal !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2) !important;
+  backdrop-filter:blur(9px) !important;
+}
+body.dashboard-view .source-disclaimer strong {
+  font-weight:700 !important;
+}
+body.dashboard-view .welcome-card {
+  width:calc(100% + 56px) !important;
+  margin:0 -28px 18px !important;
+  min-height:270px !important;
+  height:270px !important;
+  padding:105px 38px 30px !important;
+  border-radius:0 0 14px 14px !important;
+  background-position:center 62% !important;
+}
+body.dashboard-view .welcome-card > div:first-child {
+  transform:none !important;
+  max-width:1120px !important;
+}
+@media (max-width:900px) {
+  body.dashboard-view .topbar { right:22px !important; top:10px !important; }
+  body.dashboard-view .source-disclaimer { width:min(350px,40vw) !important; font-size:9px !important; }
+  body.dashboard-view .welcome-card {
+    width:calc(100% + 44px) !important;
+    margin-left:-22px !important;
+    margin-right:-22px !important;
+    min-height:250px !important;
+    height:250px !important;
+    padding:100px 25px 25px !important;
+  }
+}
+@media (max-width:650px) {
+  body.dashboard-view .topbar {
+    position:relative !important;
+    top:auto !important;
+    right:auto !important;
+    width:100% !important;
+    padding:9px 12px !important;
+    margin:0 0 0 !important;
+    justify-content:flex-end !important;
+    background:#061d38 !important;
+  }
+  body.dashboard-view .topbar-right { flex-wrap:wrap !important; }
+  body.dashboard-view .source-disclaimer {
+    order:5 !important;
+    width:100% !important;
+    max-width:none !important;
+    text-align:left !important;
+  }
+  body.dashboard-view .welcome-card {
+    width:calc(100% + 28px) !important;
+    margin:0 -14px 16px !important;
+    min-height:220px !important;
+    height:auto !important;
+    padding:25px 18px !important;
+    border-radius:0 0 12px 12px !important;
+    background-position:center 64% !important;
+  }
+}
