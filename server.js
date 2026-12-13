@@ -16,10 +16,10 @@ console.log("Redis token tersedia:", Boolean(process.env.KV_REST_API_TOKEN));
 const app = express();
 
 // Folder penyimpanan foto laporan
-const uploadDir = path.join(__dirname, "public", "uploads");
+const uploadDir = "/tmp/uploads";
 
 if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir, { recursive: true });
+  fs.mkdirSync(uploadDir, { recursive: true });
 }
 
 app.use(express.json({ limit: "10mb" }));
